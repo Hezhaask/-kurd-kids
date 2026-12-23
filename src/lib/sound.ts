@@ -2,6 +2,32 @@ import { getState } from './store'
 
 let ctx: AudioContext | null = null
 
+/**
+ * iPhone and iPad need three things that other browsers do not:
+ * - Web Audio obeys silent mode unless the page asks for a playback session. iPads have no switch on the side,
+ *   so silent mode is easily left on in Control Center without anyone noticing.
+ * - Only a finished touch (not its start) may switch sound on, so every touch end unlocks it.
+ * - After a call, Siri or a locked screen the context is "interrupted", or says it runs while staying silent.
+ */
+function wake() {
+  const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession
+  if (session && session.type !== 'playback') session.type = 'playback'
+  if (!ctx || ctx.state === 'closed') ctx = new AudioContext()
+  if (ctx.state !== 'running') void ctx.resume().catch(() => {})
+}
+
+export function unlockSound() {
+  const onTouch = () => {
+    if (!getState().sound) return
+    try { wake() } catch { /* no audio on this device */ }
+  }
+  for (const e of ['touchend', 'pointerup', 'click', 'keydown']) addEventListener(e, onTouch, { capture: true, passive: true })
+  document.addEventListener('visibilitychange', () => {
+    // Start fresh after the app was in the background; an old context can stay silent for good.
+    if (document.visibilityState === 'hidden' && ctx) { void ctx.close().catch(() => {}); ctx = null }
+  })
+}
+
 function tone(freq: number, at: number, len: number, type: OscillatorType = 'triangle', vol = 0.16, to?: number) {
   if (!ctx) return
   const o = ctx.createOscillator()
@@ -34,8 +60,7 @@ const EFFECTS = {
 export function play(name: keyof typeof EFFECTS) {
   if (!getState().sound) return
   try {
-    ctx ??= new AudioContext()
-    if (ctx.state === 'suspended') void ctx.resume()
+    wake()
     EFFECTS[name]()
   } catch {
     // Audio is a bonus; a browser that blocks it must not break the game.

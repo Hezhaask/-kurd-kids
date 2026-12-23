@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/noto-kufi-arabic';
+@import '@fontsource-variable/noto-sans-arabic';
+
+@theme {
+  --font-sans: 'Noto Sans Arabic Variable', system-ui, sans-serif;
+  --font-kufi: 'Noto Kufi Arabic Variable', 'Noto Sans Arabic Variable', system-ui, sans-serif;
+  --color-leaf: #16a34a;
+  --color-sun: #facc15;
+  --color-sky: #38bdf8;
+  --color-ember: #fb923c;
+  --color-paper: #fffdf5;
+  --color-ink: #14352a;
+  --color-soft: #4b6358;
+  --color-line: #e8e2cc;
+}
+
+@layer base {
+  html { background: var(--color-paper); -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-paper font-sans text-ink; margin: 0; overflow-x: hidden; line-height: 1.7; }
+  h1, h2, h3 { @apply font-kufi font-extrabold; line-height: 1.45; text-wrap: balance; }
+  button { cursor: pointer; touch-action: manipulation; }
+  button:disabled { cursor: default; }
+  :focus-visible { outline: 4px solid #0369a1; outline-offset: 3px; border-radius: 12px; }
+}
+
+@layer components {
+  /* A toy block: solid lower edge that sinks when pressed. */
+  .btn {
+    --b: #0f7a37;
+    @apply font-kufi font-bold inline-flex items-center justify-center gap-2 rounded-2xl px-6 text-white select-none;
+    min-height: 56px; background: #15803d; box-shadow: 0 5px 0 #0b5227; transition: transform 0.08s, box-shadow 0.08s;
+  }
+  .btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 #0b5227; }
+  .btn:disabled { opacity: 0.45; }
+  .btn-sun { background: var(--color-sun); color: #4a3403; box-shadow: 0 5px 0 #b98a06; }
+  .btn-sun:active:not(:disabled) { box-shadow: 0 1px 0 #b98a06; }
+  .btn-plain { background: #fff; color: var(--color-ink); box-shadow: 0 5px 0 #d8d0b4, inset 0 0 0 2px #d8d0b4; }
+  .btn-plain:active:not(:disabled) { box-shadow: 0 1px 0 #d8d0b4, inset 0 0 0 2px #d8d0b4; }
+  .btn-sm { min-height: 46px; @apply px-4 text-sm; }
+  .icon-btn { @apply grid place-items-center rounded-xl; width: 46px; height: 46px; }
+  .icon-btn:active { transform: scale(0.93); }
+
+  .panel { @apply rounded-3xl bg-white; box-shadow: inset 0 0 0 2px var(--color-line); }
+
+  .option {
+    @apply font-kufi font-bold rounded-2xl bg-white text-ink grid place-items-center text-center px-3 py-2;
+    min-height: 76px; font-size: 1.15rem; line-height: 1.6; box-shadow: 0 5px 0 #d8d0b4, inset 0 0 0 2.5px #d8d0b4; transition: transform 0.08s;
+  }
+  .option:active:not(:disabled) { transform: translateY(4px); }
+  .option.right { background: #bbf7d0; box-shadow: 0 5px 0 #15803d, inset 0 0 0 3px #15803d; animation: pop 0.35s; }
+  .option.wrong { background: #f3f0e4; opacity: 0.45; animation: shake 0.3s; }
+
+  /* Kilim edge: stepped teeth cut from the bottom of a block. */
+  .teeth-b {
+    --m: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 24px 100%;
+    -webkit-mask: var(--m); mask: var(--m);
+  }
+  .board { width: min(100%, 520px, calc(100dvh - 290px)); min-width: 290px; aspect-ratio: 1; margin-inline: auto; }
+  .page { @apply mx-auto w-full max-w-5xl px-4 pb-32 pt-4 md:pb-16; }
+}
+
+@keyframes pop { 40% { transform: scale(1.08); } }
+@keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@keyframes bob { 50% { transform: translateY(-5px); } }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+@keyframes wave { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-16deg); } }
+@keyframes drift { to { transform: translateX(-60px); } }
+@keyframes fall { to { transform: translateY(105vh) rotate(720deg); } }
+@keyframes stamp { from { transform: scale(2.2) rotate(-30deg); opacity: 0; } 70% { transform: scale(0.9); opacity: 1; } to { transform: none; opacity: 1; } }
+@keyframes rise { from { transform: translateY(70%); } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes flyoff { to { transform: translate(-120px, -160px) rotate(-25deg); opacity: 0; } }
+@keyframes float { from { transform: translateY(0); } to { transform: translateY(-14px); } }
+
+.bob { animation: bob 2.6s ease-in-out infinite; }
+.flip { transform-style: preserve-3d; transition: transform 0.35s; }
+.flip.on { transform: rotateY(180deg); }
+.flip > * { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip > .back { transform: rotateY(180deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

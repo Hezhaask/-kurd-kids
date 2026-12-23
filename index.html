@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#16A34A" />
+    <meta name="description" content="KurdKids — یاری و فێربوون بە زمانی کوردی بۆ منداڵانی خوار ١٢ ساڵ. بێ ڕیکلام، بێ چات، بێ کۆکردنەوەی زانیاری." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="KurdKids" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <title>KurdKids | یاریگەی منداڵانی کورد</title>
+    <style>
+      #boot { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px; background: #fffdf5; color: #14532d; font: 700 18px 'Noto Kufi Arabic Variable', system-ui, sans-serif; }
+      #boot i { width: 18px; height: 18px; rotate: 45deg; background: #16a34a; animation: b 0.9s infinite alternate; display: inline-block; margin: 0 7px; }
+      #boot i:nth-child(2) { background: #facc15; animation-delay: 0.2s; }
+      #boot i:nth-child(3) { background: #fb923c; animation-delay: 0.4s; }
+      @keyframes b { to { transform: translate(-10px, -10px); } }
+    </style>
+  </head>
+  <body>
+    <div id="root"><div id="boot"><div><i></i><i></i><i></i></div>KurdKids</div></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

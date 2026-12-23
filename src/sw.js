@@ -3,7 +3,7 @@ const CACHE = 'kurdkids-__VERSION__'
 const FILES = /*__FILES__*/[]
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()))
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()))
 })
 
 self.addEventListener('activate', (e) => {
@@ -18,9 +18,9 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const { request } = e
   if (request.method !== 'GET' || new URL(request.url).origin !== location.origin) return
-  // Pages: network first, so a new release shows up. Everything else is hashed: cache first.
+  // Pages: network first and past the browser cache, so a new release shows up at once. Everything else is hashed: cache first.
   if (request.mode === 'navigate') {
-    e.respondWith(fetch(request).catch(() => caches.match('./', { ignoreVary: true })))
+    e.respondWith(fetch(request, { cache: 'no-cache' }).catch(() => caches.match('./', { ignoreVary: true })))
     return
   }
   e.respondWith(caches.match(request, { ignoreVary: true }).then((hit) => hit || fetch(request)))

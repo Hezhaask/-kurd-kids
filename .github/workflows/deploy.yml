@@ -40,5 +40,9 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # While Settings > Pages > Source is "Deploy from a branch", GitHub also publishes the raw
+      # source on every push. Waiting lets that finish first, so the built app is what stays online.
+      # With Source set to "GitHub Actions" this step can be deleted.
+      - run: sleep 90
       - id: deployment
         uses: actions/deploy-pages@v4

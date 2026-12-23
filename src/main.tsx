@@ -5,6 +5,12 @@ import { App } from './App'
 
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)
 
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  addEventListener('load', () => void navigator.serviceWorker.register('./sw.js').catch(() => undefined))
+if (import.meta.env.PROD) {
+  addEventListener('load', () => {
+    try {
+      void navigator.serviceWorker?.register('./sw.js').catch(() => undefined)
+    } catch {
+      // Sandboxed frames forbid service workers; the app still runs online.
+    }
+  })
 }

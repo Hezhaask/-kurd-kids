@@ -1,6 +1,6 @@
 # KurdKids | یاریگەی منداڵانی کورد
 
-**یاری بکە: https://hezhaask.github.io/kurd-kids/**
+**یاری بکە: https://hezhaask.github.io/-kurd-kids/**
 
 <div dir="rtl">
 
@@ -55,8 +55,8 @@ Each game in the Kurdish section says where it comes from before it starts.
 You need [Node.js](https://nodejs.org) 22 or newer.
 
 ```bash
-git clone https://github.com/Hezhaask/kurd-kids.git
-cd kurd-kids
+git clone https://github.com/Hezhaask/-kurd-kids.git
+cd ./-kurd-kids
 npm install
 npm run dev
 ```

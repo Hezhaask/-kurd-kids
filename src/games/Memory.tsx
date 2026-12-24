@@ -3,7 +3,7 @@ import { useT } from '../lib/i18n'
 import { play } from '../lib/sound'
 import { sample, shuffle, type Age } from '../lib/util'
 import { WORDS } from '../data/words'
-import { ITEMS, ITEM_IDS, Item } from '../art/items'
+import { ITEMS, PICTURED, Item } from '../art/items'
 import { Avatar } from '../art/animals'
 import { starPath } from '../art/scene'
 import { useAlive } from './match'
@@ -11,7 +11,7 @@ import { starsFor, type GameProps } from './types'
 
 const PAIRS = [4, 6, 8]
 const deck = (kurdish: boolean, age: Age) => {
-  const ids = kurdish ? sample([...ITEM_IDS, 'av:kew', 'av:goat'], PAIRS[age]) : sample(WORDS, PAIRS[age]).map((w) => w.e)
+  const ids = kurdish ? sample([...PICTURED, 'av:kew', 'av:goat'], PAIRS[age]) : sample(WORDS, PAIRS[age]).map((w) => w.e)
   return shuffle(ids.flatMap((id, k) => [{ id, k }, { id, k }]))
 }
 

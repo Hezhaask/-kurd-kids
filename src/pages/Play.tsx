@@ -1,5 +1,5 @@
 import { Component, Suspense, useEffect, useState, type ReactNode } from 'react'
-import { ArrowLeft, ArrowRight, CircleHelp, Coins, Volume2, VolumeX } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CircleHelp, Volume2, VolumeX } from 'lucide-react'
 import { catById, gameById, type Game } from '../data/games'
 import { AGES, UI, useT, type Tri } from '../lib/i18n'
 import { addTime, finishGame, getState, markPlayed, minutesLeft, setState, useProfile, useStore, type Reward } from '../lib/store'
@@ -10,7 +10,7 @@ import { dayKey } from '../lib/util'
 import { GameArt } from '../art/gameArt'
 import { Qaspa } from '../art/animals'
 import { Band } from '../art/scene'
-import { Confetti, Modal, Stars } from '../components/ui'
+import { Coin, Confetti, Modal, Stars } from '../components/ui'
 import { REGISTRY } from '../games/registry'
 
 const TXT = {
@@ -132,7 +132,7 @@ function Player({ game }: { game: Game }) {
             </div>
             <span className="sr-only"><Stars n={reward.stars} /></span>
             <p className="flex items-center justify-center gap-5 font-kufi text-lg font-bold">
-              {reward.coins > 0 && <span className="inline-flex items-center gap-1"><Coins className="fill-sun text-amber-700" size={22} />+{n(reward.coins)}</span>}
+              {reward.coins > 0 && <span className="inline-flex items-center gap-1"><Coin size={26} />+{n(reward.coins)}</span>}
               <span>+{n(reward.xp)} {t(UI.xp)}</span>
             </p>
             {reward.level && <p className="mt-2 font-kufi font-bold text-[#15803d]">{t(TXT.level)} {n(reward.level)}</p>}

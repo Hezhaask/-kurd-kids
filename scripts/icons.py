@@ -1,17 +1,25 @@
-"""Renders public/icon.svg into the PNG sizes the web manifest needs. Needs: pip install playwright"""
+"""Makes the app icons in public/ from Qaspa's portrait. Needs: pip install pillow"""
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from PIL import Image, ImageDraw
 
-public = Path(__file__).resolve().parent.parent / 'public'
-svg = (public / 'icon.svg').read_text()
-square = svg.replace('rx="112" ', '')
-# Maskable icons are cropped to a circle by Android, so the drawing sits in the safe zone.
-safe = square.replace('translate(56 40) scale(4)', 'translate(116 106) scale(2.8)')
+root = Path(__file__).resolve().parent.parent
+face = Image.open(root / 'src/art/img/av-qaspa.webp').convert('RGBA')
+face = face.crop(face.getbbox())
 
-with sync_playwright() as p:
-    browser = p.chromium.launch()
-    for name, size, source in [('icon-192', 192, svg), ('icon-512', 512, svg), ('icon-maskable', 512, safe), ('apple-touch-icon', 180, square)]:
-        page = browser.new_page(viewport={'width': size, 'height': size})
-        page.set_content(f'<style>body{{margin:0;background:transparent}}svg{{display:block;width:{size}px}}</style>{source}')
-        page.screenshot(path=public / f'{name}.png', omit_background=True)
-    browser.close()
+def icon(name, size, share, radius=0):
+    """share: how much of the icon the portrait fills. It stands on the lower edge."""
+    big = size * 4
+    im = Image.new('RGBA', (big, big))
+    ImageDraw.Draw(im).rounded_rectangle((0, 0, big - 1, big - 1), radius * big, fill='#facc15')
+    w = int(big * share)
+    art = face.resize((w, w * face.height // face.width), Image.LANCZOS)
+    layer = Image.new('RGBA', im.size)
+    layer.paste(art, ((big - w) // 2, big - art.height))
+    clear = Image.new('RGBA', im.size)
+    im.alpha_composite(Image.composite(layer, clear, im.getchannel('A')))
+    im.resize((size, size), Image.LANCZOS).save(root / 'public' / f'{name}.png')
+
+icon('icon-192', 192, 0.86, 0.22)
+icon('icon-512', 512, 0.86, 0.22)
+icon('apple-touch-icon', 180, 0.86)
+icon('icon-maskable', 512, 0.66)  # Android crops this one to a circle

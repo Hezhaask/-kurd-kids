@@ -86,7 +86,7 @@ src/
   data/        games, words, riddles and questions
   engine/      dama, chess, sudoku and math, with no interface code
   games/       one component per game, plus the shared quiz
-  art/         every illustration, drawn as SVG
+  art/         pictures (img/) and the few drawings made in code
   pages/       home, play, prizes, progress, parents, about
   components/  navigation and shared interface parts
   lib/         storage, rewards, sound, languages, routing
@@ -94,9 +94,13 @@ tests/         unit tests and browser tests
 scripts/       icon and screenshot makers
 ```
 
-To add a game: add an entry in `src/data/games.ts`, a drawing in `src/art/gameArt.tsx`, and a component in `src/games/registry.ts`. The tests fail if one of the three is missing.
+To add a game: add an entry in `src/data/games.ts`, a picture named `src/art/img/game-<id>.webp`, and a component in `src/games/registry.ts`. The tests fail if one of the three is missing.
 
 Built with React, TypeScript, Tailwind CSS and Lucide. Fonts: Noto Kufi Arabic and Noto Sans Arabic (SIL Open Font License).
+
+## Pictures
+
+The pictures in `src/art/img/` were made with Google Gemini for this app and prepared as WebP files. Boards, pieces, the sock game's socks, the coloring pages and a few objects are drawn in code.
 
 ## License
 

@@ -1,9 +1,10 @@
 import { useEffect, useMemo, type ReactNode } from 'react'
-import { Coins, Star } from 'lucide-react'
+import { Star } from 'lucide-react'
 import { useT } from '../lib/i18n'
 import { play } from '../lib/sound'
 import { catById, type Game } from '../data/games'
 import { AGES, UI } from '../lib/i18n'
+import { pic } from '../art/pic'
 import { GameArt } from '../art/gameArt'
 import { useProfile } from '../lib/store'
 import { Band } from '../art/scene'
@@ -17,9 +18,11 @@ export const Stars = ({ n, size = 18 }: { n: number; size?: number }) => {
   )
 }
 
-export const CoinCount = ({ v }: { v: number }) => {
+export const Coin = ({ size = 22 }: { size?: number }) => <img src={pic('coin')} alt="" width={size} height={size} className="shrink-0" />
+
+export const CoinCount = ({ v, size }: { v: number; size?: number }) => {
   const { n, t } = useT()
-  return <span className="inline-flex items-center gap-1.5 font-kufi font-bold" aria-label={`${n(v)} ${t(UI.coins)}`}><Coins size={20} className="fill-sun text-amber-700" />{n(v)}</span>
+  return <span className="inline-flex items-center gap-1 font-kufi font-bold" aria-label={`${n(v)} ${t(UI.coins)}`}><Coin size={size} />{n(v)}</span>
 }
 
 const PIECES = ['#dc2626', '#facc15', '#16a34a', '#38bdf8', '#fb923c', '#fff']

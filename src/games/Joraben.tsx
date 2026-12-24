@@ -27,6 +27,8 @@ export default function Joraben({ age, finish }: GameProps) {
   const [call, setCall] = useState<'gul' | 'puch' | null>(null)
   const [msg, setMsg] = useState('')
   const spot = useRef(0)
+  /** Only the newest hiding round may move the hand. */
+  const turn = useRef(0)
   const mine = round % 2 === 0
   const ROUNDS = 6
 
@@ -38,16 +40,17 @@ export default function Joraben({ age, finish }: GameProps) {
 
   // Qaspa hides: his hand visits every sock, and lingers a moment where he drops the gall.
   const hide = async () => {
+    const me = ++turn.current
     spot.current = rand(total)
     setPhase('watch'); setOpen([]); setCall(null)
     setMsg(t(['باش سەیری دەستەکە بکە…', 'راقب اليد جيدًا…', 'Watch the hand closely…']))
     await wait(700)
     for (const i of range(total)) {
-      if (!alive.current) return
+      if (!alive.current || me !== turn.current) return
       setHand(i)
       await wait([430, 330, 260][age] + (i === spot.current ? [620, 330, 170][age] : rand([60, 90, 110][age])))
     }
-    if (!alive.current) return
+    if (!alive.current || me !== turn.current) return
     setHand(-1); setPhase('guess'); play('tap')
     setMsg(t(['گوڵ یان پووچ؟', 'گوڵ أم پووچ؟', 'Gul or puch?']))
   }

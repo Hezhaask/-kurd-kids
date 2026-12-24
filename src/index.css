@@ -19,6 +19,7 @@
   html { background: var(--color-paper); -webkit-tap-highlight-color: transparent; }
   body { @apply bg-paper font-sans text-ink; margin: 0; overflow-x: hidden; line-height: 1.7; }
   h1, h2, h3 { @apply font-kufi font-extrabold; line-height: 1.45; text-wrap: balance; }
+  img { -webkit-touch-callout: none; user-select: none; }
   button { cursor: pointer; touch-action: manipulation; }
   button:disabled { cursor: default; }
   :focus-visible { outline: 4px solid #0369a1; outline-offset: 3px; border-radius: 12px; }
@@ -65,6 +66,7 @@
 @keyframes bob { 50% { transform: translateY(-5px); } }
 @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
 @keyframes wave { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-16deg); } }
+@keyframes greet { 25% { transform: rotate(-5deg); } 75% { transform: rotate(5deg); } }
 @keyframes drift { to { transform: translateX(-60px); } }
 @keyframes fall { to { transform: translateY(105vh) rotate(720deg); } }
 @keyframes stamp { from { transform: scale(2.2) rotate(-30deg); opacity: 0; } 70% { transform: scale(0.9); opacity: 1; } to { transform: none; opacity: 1; } }

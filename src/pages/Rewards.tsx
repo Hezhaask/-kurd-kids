@@ -7,6 +7,7 @@ import { buy, levelOf, levelStart, patchProfile, totalStars, useProfile, useStor
 import { play } from '../lib/sound'
 import { Avatar } from '../art/animals'
 import { Scene } from '../art/scene'
+import { pic } from '../art/pic'
 import { GameArt } from '../art/gameArt'
 import { CoinCount, PageTitle, Section, Stars } from '../components/ui'
 
@@ -34,17 +35,17 @@ export function Prizes() {
     if (p.owned.includes(item.id)) { play('tap'); patchProfile(p.id, { [key]: item.id }); return }
     if (buy(item.id, item.price)) { play('win'); patchProfile(p.id, { [key]: item.id }); setMsg(`${t(item.name)}: ${t(T.got)}`) } else { play('bad'); setMsg(t(T.need)) }
   }
-  const price = (x: ShopItem) => !p.owned.includes(x.id) && <span className="mt-1 inline-flex items-center gap-1 text-sm"><Lock size={14} /><CoinCount v={x.price} /></span>
+  const price = (x: ShopItem) => !p.owned.includes(x.id) && <span className="mt-1 inline-flex items-center justify-center gap-0.5 text-xs"><Lock size={12} /><CoinCount v={x.price} size={16} /></span>
   return (
     <>
-      <PageTitle title={t(UI.prizes)}><span className="rounded-2xl bg-paper px-4 py-2 text-xl text-ink"><CoinCount v={p.coins} /></span></PageTitle>
+      <PageTitle title={t(UI.prizes)}><img src={pic('trophy')} alt="" className="ms-auto h-20" /><span className="rounded-2xl bg-paper px-4 py-2 text-xl text-ink"><CoinCount v={p.coins} /></span></PageTitle>
       <p aria-live="polite" className={msg ? 'mb-4 rounded-2xl bg-amber-100 p-3 text-center font-kufi font-bold' : ''}>{msg}</p>
       <h2 className="mb-4 text-xl sm:text-2xl">{t(T.friends)}</h2>
       <div className="grid grid-cols-4 gap-3">{AVATARS.map((a) => { const own = p.owned.includes(a.id); return <button key={a.id} data-buy={a.id} aria-pressed={p.avatar === a.id} onClick={() => use(a, 'avatar')} className={`grid justify-items-center rounded-3xl p-2 ${p.avatar === a.id ? 'bg-sun' : 'bg-white ring-2 ring-line ring-inset'}`}><span className={own ? '' : 'opacity-45 grayscale'}><Avatar id={a.id} size={62} /></span><b className="mt-1 font-kufi text-sm">{t(a.name)}</b>{price(a)}</button> })}</div>
       <Section title={t(T.themes)}>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{THEMES.map((x) => <button key={x.id} data-buy={x.id} aria-pressed={p.theme === x.id} onClick={() => use(x, 'theme')} className={`overflow-hidden rounded-3xl pb-2 ${p.theme === x.id ? 'bg-sun' : 'bg-white ring-2 ring-line ring-inset'}`}><Scene theme={x.id} className={`block h-24 w-full ${p.owned.includes(x.id) ? '' : 'opacity-60'}`} /><b className="mt-2 block font-kufi text-sm">{t(x.name)}</b>{price(x)}</button>)}</div>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{THEMES.map((x) => <button key={x.id} data-buy={x.id} aria-pressed={p.theme === x.id} onClick={() => use(x, 'theme')} className={`flex flex-col items-center overflow-hidden rounded-3xl pb-2 ${p.theme === x.id ? 'bg-sun' : 'bg-white ring-2 ring-line ring-inset'}`}><Scene theme={x.id} className={`block h-24 w-full ${p.owned.includes(x.id) ? '' : 'opacity-60'}`} /><b className="mt-2 block font-kufi text-sm">{t(x.name)}</b>{price(x)}</button>)}</div>
       </Section>
-      <Section title={t(T.badges)} more={<b className="font-kufi">{n(Object.keys(p.badges).length)} / {n(BADGES.length)}</b>}>
+      <Section title={t(T.badges)} more={<b className="flex items-center gap-2 font-kufi"><img src={pic('medal')} alt="" className="h-11" />{n(Object.keys(p.badges).length)} / {n(BADGES.length)}</b>}>
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">{BADGES.map((b) => { const on = !!p.badges[b.id]; return <li key={b.id} className={`flex items-center gap-3 rounded-2xl p-3 ${on ? 'bg-amber-100 ring-2 ring-amber-500 ring-inset' : 'bg-white ring-2 ring-line ring-inset'}`}><span className={`text-4xl leading-none ${on ? '' : 'opacity-30 grayscale'}`}>{b.icon}</span><span><b className="block font-kufi text-sm leading-relaxed">{t(b.name)}</b><small className="block leading-snug text-soft">{t(b.how)}</small></span></li> })}</ul>
       </Section>
       <Leaderboard />

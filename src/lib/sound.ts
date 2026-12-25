@@ -19,7 +19,7 @@ function wake() {
 export function unlockSound() {
   const onTouch = () => {
     if (!getState().sound) return
-    try { wake() } catch { /* no audio on this device */ }
+    try { if (isIPad()) primeElements(); else wake() } catch { /* no audio on this device */ }
   }
   for (const e of ['touchend', 'pointerup', 'click', 'keydown']) addEventListener(e, onTouch, { capture: true, passive: true })
   document.addEventListener('visibilitychange', () => {
@@ -28,7 +28,10 @@ export function unlockSound() {
   })
 }
 
-function tone(freq: number, at: number, len: number, type: OscillatorType = 'triangle', vol = 0.16, to?: number) {
+/** One note: pitch, start, length, wave, volume and, if it slides, the last pitch. */
+export type Note = [freq: number, at: number, len: number, type?: OscillatorType, vol?: number, to?: number]
+
+function tone([freq, at, len, type = 'triangle', vol = 0.16, to]: Note) {
   if (!ctx) return
   const o = ctx.createOscillator()
   const g = ctx.createGain()
@@ -44,24 +47,87 @@ function tone(freq: number, at: number, len: number, type: OscillatorType = 'tri
   o.stop(t + len + 0.02)
 }
 
-const EFFECTS = {
-  tap: () => tone(520, 0, 0.07, 'sine', 0.1),
-  move: () => tone(210, 0, 0.09, 'triangle', 0.25, 140),
-  capture: () => (tone(300, 0, 0.1, 'square', 0.06, 120), tone(150, 0.05, 0.12, 'triangle', 0.25)),
-  good: () => (tone(587, 0, 0.12), tone(880, 0.1, 0.2)),
-  bad: () => tone(230, 0, 0.22, 'sine', 0.14, 160),
-  star: () => tone(1175, 0, 0.3, 'sine', 0.14),
-  coin: () => (tone(988, 0, 0.08, 'square', 0.04), tone(1319, 0.08, 0.25, 'square', 0.04)),
+export const EFFECTS = {
+  tap: [[520, 0, 0.07, 'sine', 0.1]],
+  move: [[210, 0, 0.09, 'triangle', 0.25, 140]],
+  capture: [[300, 0, 0.1, 'square', 0.06, 120], [150, 0.05, 0.12, 'triangle', 0.25]],
+  good: [[587, 0, 0.12], [880, 0.1, 0.2]],
+  bad: [[230, 0, 0.22, 'sine', 0.14, 160]],
+  star: [[1175, 0, 0.3, 'sine', 0.14]],
+  coin: [[988, 0, 0.08, 'square', 0.04], [1319, 0.08, 0.25, 'square', 0.04]],
   // A partridge-like "qasp qasp" call for the mascot.
-  mascot: () => [0, 0.13, 0.3, 0.4].forEach((t) => tone(720, t, 0.09, 'square', 0.035, 430)),
-  win: () => [587, 698, 784, 880, 1175].forEach((f, i) => tone(f, i * 0.12, 0.28)),
+  mascot: [0, 0.13, 0.3, 0.4].map((t): Note => [720, t, 0.09, 'square', 0.035, 430]),
+  win: [587, 698, 784, 880, 1175].map((f, i): Note => [f, i * 0.12, 0.28]),
+} satisfies Record<string, Note[]>
+
+/**
+ * On iPad, Web Audio stayed silent even with the steps above, while the Quran recitation, a plain audio element,
+ * was heard. So there the effects are drawn into small WAV files and played through audio elements as well.
+ */
+export function isIPad(nav: Pick<Navigator, 'userAgent' | 'maxTouchPoints'> = navigator) {
+  // iPadOS introduces itself as a Mac, but no Mac has a touch screen.
+  return /iPad/.test(nav.userAgent) || (/Macintosh/.test(nav.userAgent) && nav.maxTouchPoints > 1)
+}
+
+const RATE = 44100
+
+/** Draws notes with the same waves and fades as tone(), as a mono 16-bit WAV file. */
+export function toWav(notes: Note[]): ArrayBuffer {
+  const length = Math.ceil((Math.max(...notes.map(([, at, len]) => at + len)) + 0.03) * RATE)
+  const mix = new Float32Array(length)
+  for (const [freq, at, len, type = 'triangle', vol = 0.16, to = freq] of notes) {
+    const first = Math.round(at * RATE)
+    let phase = 0
+    for (let i = 0; i < len * RATE && first + i < length; i++) {
+      const t = i / RATE
+      const fade = t < 0.015 ? 0.0001 * (vol / 0.0001) ** (t / 0.015) : vol * (0.0001 / vol) ** ((t - 0.015) / (len - 0.015))
+      const sine = Math.sin(2 * Math.PI * phase)
+      mix[first + i] += fade * (type === 'square' ? Math.sign(sine) : type === 'triangle' ? (2 / Math.PI) * Math.asin(sine) : sine)
+      phase += (freq * (to / freq) ** (t / len)) / RATE
+    }
+  }
+  const file = new DataView(new ArrayBuffer(44 + length * 2))
+  const text = (at: number, s: string) => [...s].forEach((c, i) => file.setUint8(at + i, c.charCodeAt(0)))
+  text(0, 'RIFF'); file.setUint32(4, 36 + length * 2, true); text(8, 'WAVEfmt ')
+  file.setUint32(16, 16, true); file.setUint16(20, 1, true); file.setUint16(22, 1, true)
+  file.setUint32(24, RATE, true); file.setUint32(28, RATE * 2, true); file.setUint16(32, 2, true); file.setUint16(34, 16, true)
+  text(36, 'data'); file.setUint32(40, length * 2, true)
+  mix.forEach((v, i) => file.setInt16(44 + i * 2, Math.max(-1, Math.min(1, v)) * 32767, true))
+  return file.buffer as ArrayBuffer
+}
+
+const urls = new Map<string, string>()
+function wavUrl(name: string, notes: Note[]) {
+  let url = urls.get(name)
+  if (!url) urls.set(name, (url = URL.createObjectURL(new Blob([toWav(notes)], { type: 'audio/wav' }))))
+  return url
+}
+
+/** A few elements in turn, so a new effect does not cut off the last one. */
+const pool: { el: HTMLAudioElement; ready: boolean }[] = []
+let turn = 0
+
+function start(slot: (typeof pool)[number], url: string) {
+  slot.el.src = url
+  slot.el.play().then(() => { slot.ready = true }, () => {})
+}
+
+/** An element that once played during a touch may later play by itself, for example when the computer moves. */
+function primeElements() {
+  while (pool.length < 3) pool.push({ el: new Audio(), ready: false })
+  for (const slot of pool) if (!slot.ready && slot.el.paused) start(slot, wavUrl('silence', [[440, 0, 0.05, 'sine', 0.0001]]))
 }
 
 export function play(name: keyof typeof EFFECTS) {
   if (!getState().sound) return
   try {
+    if (isIPad()) {
+      primeElements()
+      start(pool[turn++ % pool.length], wavUrl(name, EFFECTS[name]))
+      return
+    }
     wake()
-    EFFECTS[name]()
+    for (const note of EFFECTS[name] as Note[]) tone(note)
   } catch {
     // Audio is a bonus; a browser that blocks it must not break the game.
   }

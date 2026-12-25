@@ -1,4 +1,7 @@
-import { getState } from './store'
+import { getState, type SoundWay } from './store'
+
+const FILES = import.meta.glob<string>('../sfx/*.mp3', { eager: true, query: '?url&no-inline', import: 'default' })
+const file = (name: string) => FILES[`../sfx/${name}.mp3`]
 
 let ctx: AudioContext | null = null
 
@@ -19,12 +22,24 @@ function wake() {
 export function unlockSound() {
   const onTouch = () => {
     if (!getState().sound) return
-    try { if (isIPad()) primeElements(); else wake() } catch { /* no audio on this device */ }
+    try {
+      if (soundWay() !== 'web') primeElements(); else wake()
+      if (isIPad()) keepAwake()
+    } catch { /* no audio on this device */ }
   }
   for (const e of ['touchend', 'pointerup', 'click', 'keydown']) addEventListener(e, onTouch, { capture: true, passive: true })
+  // Every button and link makes a sound. Those without one of their own get the soft tap; recitation is left alone.
+  let before = 0
+  addEventListener('click', () => { before = played }, { capture: true })
+  addEventListener('click', (e) => {
+    const el = e.target instanceof Element ? e.target.closest('a, button') : null
+    if (el && played === before && !el.matches('[data-ayah], [data-listen]')) play('tap')
+  })
   document.addEventListener('visibilitychange', () => {
     // Start fresh after the app was in the background; an old context can stay silent for good.
-    if (document.visibilityState === 'hidden' && ctx) { void ctx.close().catch(() => {}); ctx = null }
+    if (document.visibilityState !== 'hidden') return
+    if (ctx) { void ctx.close().catch(() => {}); ctx = null }
+    quiet?.pause()
   })
 }
 
@@ -61,12 +76,22 @@ export const EFFECTS = {
 } satisfies Record<string, Note[]>
 
 /**
- * On iPad, Web Audio stayed silent even with the steps above, while the Quran recitation, a plain audio element,
- * was heard. So there the effects are drawn into small WAV files and played through audio elements as well.
+ * On some iPads Web Audio stays silent although the Quran recitation, a plain audio file, is heard. Such an iPad may be
+ * in silent mode, or may swallow very short sounds while its speaker wakes up. So iPads play the effects from real
+ * files, louder, while a file that nobody hears keeps the speaker awake. The page #/sound lets a grown-up try each way
+ * on the device itself and keep the one that is heard.
  */
 export function isIPad(nav: Pick<Navigator, 'userAgent' | 'maxTouchPoints'> = navigator) {
   // iPadOS introduces itself as a Mac, but no Mac has a touch screen.
   return /iPad/.test(nav.userAgent) || (/Macintosh/.test(nav.userAgent) && nav.maxTouchPoints > 1)
+}
+
+export const soundWay = (): SoundWay => getState().soundWay ?? (isIPad() ? 'file' : 'web')
+
+let quiet: HTMLAudioElement | null = null
+function keepAwake() {
+  if (!quiet) { quiet = new Audio(file('quiet')); quiet.loop = true }
+  if (quiet.paused) quiet.play().catch(() => {})
 }
 
 const RATE = 44100
@@ -103,32 +128,48 @@ function wavUrl(name: string, notes: Note[]) {
   return url
 }
 
+/** The last refusal of the browser, shown on the sound page. */
+export let report = ''
+
 /** A few elements in turn, so a new effect does not cut off the last one. */
 const pool: { el: HTMLAudioElement; ready: boolean }[] = []
 let turn = 0
 
+function add() { const slot = { el: new Audio(), ready: false }; pool.push(slot); return slot }
+
 function start(slot: (typeof pool)[number], url: string) {
   slot.el.src = url
-  slot.el.play().then(() => { slot.ready = true }, () => {})
+  slot.el.play().then(() => { slot.ready = true; report = '' }, (e: Error) => { if (e.name !== 'AbortError') report = e.name })
 }
 
 /** An element that once played during a touch may later play by itself, for example when the computer moves. */
 function primeElements() {
-  while (pool.length < 3) pool.push({ el: new Audio(), ready: false })
-  for (const slot of pool) if (!slot.ready && slot.el.paused) start(slot, wavUrl('silence', [[440, 0, 0.05, 'sine', 0.0001]]))
+  while (pool.length < 3) add()
+  for (const slot of pool) if (!slot.ready && slot.el.paused) start(slot, file('quiet'))
+}
+
+let played = 0
+function playBy(way: SoundWay, name: keyof typeof EFFECTS) {
+  played++
+  if (isIPad()) keepAwake()
+  if (way === 'web') {
+    wake()
+    for (const note of EFFECTS[name] as Note[]) tone(note)
+  } else start(pool[turn++ % pool.length] ?? add(), way === 'file' ? file(name) : wavUrl(name, EFFECTS[name]))
 }
 
 export function play(name: keyof typeof EFFECTS) {
   if (!getState().sound) return
   try {
-    if (isIPad()) {
-      primeElements()
-      start(pool[turn++ % pool.length], wavUrl(name, EFFECTS[name]))
-      return
-    }
-    wake()
-    for (const note of EFFECTS[name] as Note[]) tone(note)
+    if (soundWay() !== 'web') primeElements()
+    playBy(soundWay(), name)
   } catch {
     // Audio is a bonus; a browser that blocks it must not break the game.
   }
+}
+
+/** For the sound page: plays one way, whatever the settings say. */
+export function tryWay(way: SoundWay) {
+  report = ''
+  try { playBy(way, 'win') } catch (e) { report = (e as Error).name }
 }

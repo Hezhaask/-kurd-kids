@@ -126,6 +126,7 @@ function Dashboard() {
         <Box title={t(T.age)}><Choice label={t(T.age)} value={p.age} onChange={(age) => set({ age: age as Age })} options={AGES.map((a, i) => ({ v: i, name: t(a.range) }))} /></Box>
         <Box title={`${t(T.sound)}، ${t(UI.language)}`}>
           <Choice label={t(T.sound)} value={s.sound ? 1 : 0} onChange={(v) => setState({ sound: !!v })} options={[{ v: 1, name: t(T.on) }, { v: 0, name: t(T.off) }]} />
+          <a className="mt-2 inline-flex min-h-11 items-center font-semibold text-[#0369a1] underline" href="#/sound">{t(['دەنگی دوگمەکان نابیستیت؟', 'لا تسمع صوت الأزرار؟', 'Can’t hear the buttons?'])}</a>
           <div className="h-3" /><Choice<Lang> label={t(UI.language)} value={lang} onChange={(l) => setState({ lang: l })} options={LANGS.map((l) => ({ v: l, name: LANG_NAMES[l] }))} />
         </Box>
       </div>

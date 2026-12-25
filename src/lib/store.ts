@@ -30,10 +30,14 @@ export interface Profile {
   /** Stars for each memorized surah, by surah number. Missing in profiles made before December 2026. */
   surahs?: Record<number, number>
 }
+/** How effects are played: Web Audio, sound files, or files drawn on the device. */
+export type SoundWay = 'web' | 'file' | 'drawn'
 export interface State {
   v: 1
   lang: Lang
   sound: boolean
+  /** Chosen on the page #/sound; missing means the usual way for the device. */
+  soundWay?: SoundWay
   active: string | null
   profiles: Profile[]
   pin: string | null

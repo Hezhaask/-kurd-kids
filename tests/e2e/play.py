@@ -169,7 +169,21 @@ def character(p):
         for x in p.locator('[data-look]').all(): x.click()
     p.click('[data-done]')
 
-PLAY = {**globals(), 'dama': board, 'chess': board, 'kmemory': memory}
+def guide(p):
+    while p.locator('[data-forward]').count(): p.click('[data-forward]')
+    p.click('[data-quiz]'); quiz(p)
+
+def surah(p):
+    p.locator('[data-surah]:not([disabled])').last.click(); p.click('[data-tab=test]'); p.click('[data-tiles]')
+    def act():
+        # Tiles are numbered in reading order; equal words may be swapped, so any refusal is simply skipped.
+        t = p.locator('[data-tile-no]:not([disabled])')
+        nos = [int(x.get_attribute('data-tile-no')) for x in t.all()]
+        if nos: p.locator(f'[data-tile-no="{min(nos)}"]').click(timeout=1500)
+        else: p.wait_for_timeout(150)
+    until_over(p, act)
+
+PLAY = {**globals(), 'wudu': guide, 'salah': guide, 'seerah': guide, 'quran': surah, 'dama': board, 'chess': board, 'kmemory': memory}
 
 def main():
     age = int(sys.argv[1]) if len(sys.argv) > 1 else 1

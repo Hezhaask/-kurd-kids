@@ -27,6 +27,8 @@ export interface Profile {
   recent: string[]
   badges: Record<string, string>
   dailyDone: number
+  /** Stars for each memorized surah, by surah number. Missing in profiles made before December 2026. */
+  surahs?: Record<number, number>
 }
 export interface State {
   v: 1
@@ -120,8 +122,16 @@ export interface Reward {
   dailyBonus: boolean
 }
 
+/** Remembers a surah as memorized. True the first time, when its bonus is due. */
+export function learnSurah(n: number, stars: number): boolean {
+  const p = current()
+  const before = p.surahs?.[n]
+  patchProfile(p.id, { surahs: { ...p.surahs, [n]: Math.max(before ?? 0, stars) } })
+  return before === undefined
+}
+
 /** Pays fixed, predictable rewards. Nothing here is random. */
-export function finishGame(game: string, stars: number): Reward {
+export function finishGame(game: string, stars: number, bonus = 0): Reward {
   const p = current()
   const d = today(p)
   const key = dayKey()
@@ -131,6 +141,7 @@ export function finishGame(game: string, stars: number): Reward {
   const daily = dailyGames(key, p.age).includes(game) && !d.daily.includes(game) ? [...d.daily, game] : d.daily
   const dailyBonus = daily.length === 3 && d.daily.length < 3
   if (dailyBonus) coins += REWARDS.dailyBonus
+  coins += bonus
 
   const next: Profile = {
     ...p,

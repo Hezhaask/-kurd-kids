@@ -1,10 +1,11 @@
 import type { Tri } from '../lib/i18n'
 import type { Age } from '../lib/util'
 
-export type CatId = 'kurdish' | 'brain' | 'language' | 'math' | 'knowledge' | 'art'
+export type CatId = 'kurdish' | 'brain' | 'language' | 'math' | 'knowledge' | 'art' | 'faith'
 export interface Category { id: CatId; name: Tri; line: Tri; color: string; ink: string }
 export const CATEGORIES: Category[] = [
   { id: 'kurdish', name: ['یارییە کوردەوارییەکان', 'ألعاب كردية', 'Kurdish games'], line: ['دامە، گۆرەوی و هەڵماتێن', 'الدامة والجوارب والكرات الزجاجية', 'Dama, socks and marbles'], color: '#FB923C', ink: '#7C2D12' },
+  { id: 'faith', name: ['فێربوونی ئیسلامی', 'أتعلّم ديني', 'Learning Islam'], line: ['قورئان، دەستنوێژ، نوێژ و سیرە', 'القرآن والوضوء والصلاة والسيرة', 'Quran, wudu, prayer and the Prophet’s life'], color: '#5EEAD4', ink: '#134E4A' },
   { id: 'brain', name: ['یارییەکانی ژیری', 'ألعاب الذكاء', 'Thinking games'], line: ['مێشکت بخەرە کار', 'شغّل عقلك', 'Put your mind to work'], color: '#38BDF8', ink: '#0C4A6E' },
   { id: 'language', name: ['یاریی زمانی کوردی', 'ألعاب اللغة الكردية', 'Kurdish language'], line: ['پیت، وشە و مەتەڵ', 'حروف وكلمات وألغاز', 'Letters, words and riddles'], color: '#4ADE80', ink: '#14532D' },
   { id: 'math', name: ['یاریی بیرکاری', 'ألعاب الحساب', 'Math games'], line: ['ژمارەکان هاوڕێی تۆن', 'الأرقام أصدقاؤك', 'Numbers are your friends'], color: '#FACC15', ink: '#713F12' },
@@ -26,6 +27,18 @@ export interface Game {
 const g = (id: string, cat: CatId, from: Age, title: Tri, how: Tri[], origin?: Game['origin']): Game => ({ id, cat, from, title, how, origin })
 
 export const GAMES: Game[] = [
+  g('quran', 'faith', 0, ['لەبەرکردنی سورەتە کورتەکان', 'حفظ قصار السور', 'Memorize short surahs'], [
+    ['لە سورەتی ناسەوە دەست پێ بکە. هەر سورەتێک لەبەر بکەیت، سورەتی دواتر دەکرێتەوە.', 'ابدأ بسورة الناس. كل سورة تحفظها تفتح السورة التالية.', 'Start with Surah an-Nas. Each surah you memorize opens the next one.'],
+    ['گوێ بگرە، لەبەری بکە، پاشان خۆت تاقی بکەرەوە.', 'استمع، احفظ، ثم اختبر نفسك.', 'Listen, memorize, then test yourself.'],
+    ['بۆ گوێگرتن ئینتەرنێت پێویستە.', 'الاستماع يحتاج إلى الإنترنت.', 'Listening needs the internet.'],
+  ]),
+  g('wudu', 'faith', 0, ['دەستنوێژ هەنگاو بە هەنگاو', 'الوضوء خطوة بخطوة', 'Wudu step by step'], [
+    ['٩ هەنگاوەکە یەک بە یەک ببینە.', 'شاهد الخطوات التسع واحدة واحدة.', 'See the nine steps one at a time.'], ['پاشان بڵێ دوای هەر هەنگاوێک چی دێت.', 'ثم قل ماذا يأتي بعد كل خطوة.', 'Then say what comes after each step.']]),
+  g('salah', 'faith', 0, ['نوێژ هەنگاو بە هەنگاو', 'الصلاة خطوة بخطوة', 'Prayer step by step'], [
+    ['٩ هەنگاوەکە یەک بە یەک ببینە و زیکرەکان فێر ببە.', 'شاهد الخطوات التسع وتعلّم الأذكار.', 'See the nine steps one at a time and learn the words.'], ['پاشان بڵێ دوای هەر هەنگاوێک چی دێت.', 'ثم قل ماذا يأتي بعد كل خطوة.', 'Then say what comes after each step.']]),
+  g('seerah', 'faith', 0, ['ژیانی پێغەمبەرمان ﷺ', 'سيرة نبينا ﷺ', 'The life of our Prophet ﷺ'], [
+    ['١١ چیرۆکی کورت بخوێنەرەوە.', 'اقرأ ١١ قصة قصيرة.', 'Read 11 short stories.'], ['پاشان وەڵامی چەند پرسیارێک بدەرەوە.', 'ثم أجب عن بعض الأسئلة.', 'Then answer a few questions.']]),
+
   g('dama', 'kurdish', 1, ['دامەی کوردەواری', 'الدامة الكردية', 'Kurdish dama'], [
     ['بەردەکان بەرەو پێش یان لا دەڕۆن، نەک بە لاری.', 'تتحرك الأحجار إلى الأمام أو الجانب، لا بشكل مائل.', 'Stones move forward or sideways, never diagonally.'],
     ['بەسەر بەردی بەرامبەردا باز بدە بۆ خواردنی. ئەگەر بتوانیت بیخۆیت، دەبێت بیخۆیت.', 'اقفز فوق حجر الخصم لتأكله، والأكل إجباري.', 'Jump over a stone to take it. If you can take, you must.'],

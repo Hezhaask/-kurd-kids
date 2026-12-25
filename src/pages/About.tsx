@@ -15,7 +15,7 @@ const PROMISE: Tri[] = [
   ['ڕیکلام، چات و کڕین نییە.', 'لا إعلانات ولا دردشة ولا شراء.', 'No ads, no chat, no purchases.'],
   ['ناوی ڕاستەقینە و زانیاریی کەسی داوا ناکەین.', 'لا نطلب الاسم الحقيقي ولا معلومات شخصية.', 'We never ask for a real name or personal details.'],
   ['خەڵاتەکان هەمیشە دیارن؛ هیچ سندووقێکی بەخت نییە.', 'الجوائز معروفة دائمًا؛ لا صناديق حظ.', 'Rewards are always known in advance; there are no loot boxes.'],
-  ['دوای یەکەم کردنەوە بێ ئینتەرنێتیش کار دەکات.', 'يعمل بلا إنترنت بعد أول فتح.', 'After the first visit it works without internet.'],
+  ['دوای یەکەم کردنەوە بێ ئینتەرنێتیش کار دەکات، تەنها دەنگی قورئان ئینتەرنێتی دەوێت.', 'يعمل بلا إنترنت بعد أول فتح، ما عدا صوت القرآن.', 'After the first visit it works without internet, except the Quran recitation.'],
 ]
 export function About() {
   const { t } = useT()

@@ -8,7 +8,7 @@ KurdKids پلاتفۆرمێکی یاری و فێربوونە بۆ منداڵان
 
 </div>
 
-KurdKids is a games and learning app for children under 12, in Kurdish Sorani with optional Arabic and English. It has 40 playable games, works offline after the first visit, and keeps every child's data on their own device.
+KurdKids is a games and learning app for children under 12, in Kurdish Sorani with optional Arabic and English. It has 44 playable games, works offline after the first visit (only the Quran recitation needs internet), and keeps every child's data on their own device.
 
 | Home | Kurdish games | Dama |
 | --- | --- | --- |
@@ -70,7 +70,7 @@ npm run dev
 
 Browser tests need Python and Playwright (`pip install playwright && playwright install chromium`):
 
-- `tests/e2e/play.py` plays all 40 games to the result screen. Run it against `npm run dev`.
+- `tests/e2e/play.py` plays all 44 games to the result screen. Run it against `npm run dev`.
 - `tests/e2e/app.py` checks rewards, the shop, the parent section, the time limit, five screen sizes and offline use. Run it against `npm run preview`.
 
 ## Deploy
@@ -96,11 +96,18 @@ scripts/       icon and screenshot makers
 
 To add a game: add an entry in `src/data/games.ts`, a picture named `src/art/img/game-<id>.webp`, and a component in `src/games/registry.ts`. The tests fail if one of the three is missing.
 
-Built with React, TypeScript, Tailwind CSS and Lucide. Fonts: Noto Kufi Arabic and Noto Sans Arabic (SIL Open Font License).
+Built with React, TypeScript, Tailwind CSS and Lucide. Fonts: Noto Kufi Arabic, Noto Sans Arabic and Amiri Quran (SIL Open Font License).
 
 ## Pictures
 
 The pictures in `src/art/img/` were made with Google Gemini for this app and prepared as WebP files. Boards, pieces, the sock game's socks, the coloring pages and a few objects are drawn in code.
+
+## Islamic section
+
+- **Quran text**, surahs 93 to 114: [QuranEnc](https://quranenc.com) through the `quran-json` package (CC BY 4.0), unchanged. It was compared with a second digital copy of the Uthmani (Hafs) text, and `tests/faith.test.ts` guards it with a checksum.
+- **Recitation**: Mahmoud Khalil al-Husary, teaching style, streamed from [everyayah.com](https://everyayah.com). The files are not stored in this repository.
+- **Wudu and prayer**: nine steps each. Words after wudu: Muslim 234. Words in prayer: Bukhari 789, Ibn Majah 888, 890 and 897.
+- **Life of the Prophet ﷺ**: hadith numbers are on the cards. Pictures show places only, never him or his companions.
 
 ## License
 

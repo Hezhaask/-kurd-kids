@@ -69,8 +69,8 @@ function Player({ game }: { game: Game }) {
   }, [stage, game.cat])
 
   const start = () => { play('tap'); markPlayed(game.id); setRun(run + 1); setReward(null); setStage('play') }
-  const finish = (stars: number) => {
-    const r = finishGame(game.id, Math.max(1, Math.min(3, stars)))
+  const finish = (stars: number, bonus = 0) => {
+    const r = finishGame(game.id, Math.max(1, Math.min(3, stars)), bonus)
     setReward(r); setStage('end')
     play('win')
     if (r.coins) setTimeout(() => play('coin'), 900)

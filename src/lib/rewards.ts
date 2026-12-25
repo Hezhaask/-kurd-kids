@@ -3,7 +3,7 @@ import type { Tri } from './i18n'
 import type { Profile } from './store'
 import { type Age, seeded } from './util'
 
-export const REWARDS = { coinsPerStar: 5, xpPerStar: 10, dailyBonus: 30, paidPlaysPerDay: 3 }
+export const REWARDS = { coinsPerStar: 5, xpPerStar: 10, dailyBonus: 30, paidPlaysPerDay: 3, surah: 25 }
 
 /** Three games, the same for everyone in an age group on a given day. */
 export function dailyGames(day: string, age: Age): string[] {
@@ -37,6 +37,12 @@ export const BADGES: Badge[] = [
   { id: 'knowledge', icon: '🔭', name: ['زانای بچووک', 'العالم الصغير', 'Little scholar'], how: ['٤ یاریی زانیاری تاقی بکەرەوە', 'جرّب ٤ ألعاب معلومات', 'Try 4 knowledge games'], earned: (p) => played(p, 'knowledge') >= 4 },
   { id: 'artist', icon: '🎨', name: ['هونەرمەند', 'الفنان', 'Artist'], how: ['٣ کاری هونەری تەواو بکە', 'أنجز ٣ أعمال فنية', 'Finish 3 art activities'], earned: (p) => played(p, 'art') >= 3 },
   { id: 'daily', icon: '☀️', name: ['پاڵەوانی ڕۆژ', 'بطل اليوم', 'Hero of the day'], how: ['ئاڵنگاریی ڕۆژێک تەواو بکە', 'أكمل تحدي يوم كامل', 'Finish one daily challenge'], earned: (p) => p.dailyDone >= 1 },
+  { id: 'wudu', icon: '💧', name: ['پاک و خاوێن', 'طاهر ونظيف', 'Clean and ready'], how: ['لە دەستنوێژ ٣ ئەستێرە بهێنە', 'احصل على ٣ نجوم في الوضوء', 'Get 3 stars in wudu'], earned: (p) => p.best.wudu === 3 },
+  { id: 'salah', icon: '🕌', name: ['نوێژخوێنی بچووک', 'المصلي الصغير', 'Little worshipper'], how: ['لە نوێژ ٣ ئەستێرە بهێنە', 'احصل على ٣ نجوم في الصلاة', 'Get 3 stars in prayer'], earned: (p) => p.best.salah === 3 },
+  { id: 'surah1', icon: '📖', name: ['یەکەم سورەت', 'أول سورة', 'First surah'], how: ['سورەتێک لەبەر بکە', 'احفظ سورة واحدة', 'Memorize one surah'], earned: (p) => Object.keys(p.surahs ?? {}).length >= 1 },
+  { id: 'surah5', icon: '🥉', name: ['٥ سورەت', '٥ سور', '5 surahs'], how: ['٥ سورەت لەبەر بکە', 'احفظ ٥ سور', 'Memorize 5 surahs'], earned: (p) => Object.keys(p.surahs ?? {}).length >= 5 },
+  { id: 'surah11', icon: '🥈', name: ['١١ سورەت', '١١ سورة', '11 surahs'], how: ['١١ سورەت لەبەر بکە', 'احفظ ١١ سورة', 'Memorize 11 surahs'], earned: (p) => Object.keys(p.surahs ?? {}).length >= 11 },
+  { id: 'surah22', icon: '🥇', name: ['هاوڕێی قورئان', 'صديق القرآن', 'Friend of the Quran'], how: ['هەر ٢٢ سورەتەکە لەبەر بکە', 'احفظ السور الـ٢٢ كلها', 'Memorize all 22 surahs'], earned: (p) => Object.keys(p.surahs ?? {}).length >= 22 },
   { id: 'stars50', icon: '🌟', name: ['ئاسمانی پڕ ئەستێرە', 'سماء مليئة بالنجوم', 'Sky full of stars'], how: ['٥٠ ئەستێرە کۆ بکەرەوە', 'اجمع ٥٠ نجمة', 'Collect 50 stars'], earned: (p) => Object.values(p.best).reduce((a, b) => a + b, 0) >= 50 },
 ]
 

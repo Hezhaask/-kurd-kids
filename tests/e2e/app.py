@@ -84,6 +84,19 @@ with sync_playwright() as pw:
     page.locator('[data-can]').nth(3).click(); page.locator('[data-to]').first.click(); page.wait_for_selector('[data-side="1"]:not([data-busy])'); page.wait_for_timeout(2500)
     page.locator('.btn-plain').first.click(); page.wait_for_timeout(300)
     check(page.locator('[data-can]').count() == before and page.locator('[data-sq="43"]').get_attribute('data-can') is not None, 'dama undo')
+    # Quran: the next surah opens only after the first is memorized, and its bonus is paid once.
+    page.goto(f'{URL}#/play/quran'); page.click('[data-start]')
+    page.wait_for_selector('[data-surah]')
+    check(page.locator('[data-surah]:not([disabled])').count() == 1, 'only the first surah is open')
+    had = state(page)['profiles'][0]['coins']
+    def recite():
+        page.click('[data-surah="114"]'); page.click('[data-tab=test]'); page.click('[data-adult]')
+        a, b = map(int, re.findall(r'\d+', page.locator('label[for=adult] span').inner_text().translate(str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789'))))
+        page.fill('#adult', str(a * b)); page.click('[data-grade="3"]'); page.wait_for_selector('[data-result]')
+        return state(page)['profiles'][0]
+    s = recite(); check(s['coins'] == had + 40 and s['surahs'] == {'114': 3} and 'surah1' in s['badges'], 'first surah pays stars, bonus and badge')
+    page.click('[role=dialog] .btn'); check(page.locator('[data-surah]:not([disabled])').count() == 2, 'the next surah opens')
+    s = recite(); check(s['coins'] == had + 55, 'the bonus is paid once')
     # Offline: reload with no network and open every game.
     page.goto(URL); page.evaluate('navigator.serviceWorker.ready.then(() => 1)'); page.wait_for_timeout(800); page.reload(); ctx.set_offline(True)
     missing = []; page.on('requestfailed', lambda r: missing.append(r.url)); page.reload()

@@ -5,6 +5,7 @@ type Mod = Record<string, ComponentType<GameProps>>
 const from = (load: () => Promise<unknown>, name = 'default') =>
   lazy(async () => ({ default: ((await load()) as Mod)[name] }))
 
+const steps = () => import('./Steps')
 const quizzes = () => import('./quizzes')
 const words = () => import('./WordGames')
 const math = () => import('./MathGames')
@@ -13,6 +14,11 @@ const memory = () => import('./Memory')
 
 /** Every id in data/games.ts has a playable component here; tests/catalogue.test.ts checks it. */
 export const REGISTRY: Record<string, LazyExoticComponent<ComponentType<GameProps>>> = {
+  quran: from(() => import('./Quran')),
+  wudu: from(steps, 'Wudu'),
+  salah: from(steps, 'Salah'),
+  seerah: from(() => import('./Seerah')),
+
   dama: from(() => import('./Dama')),
   joraben: from(() => import('./Joraben')),
   marbles: from(() => import('./Marbles')),

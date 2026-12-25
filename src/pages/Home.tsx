@@ -88,6 +88,10 @@ export function Home() {
         <GameGrid games={['dama', 'joraben', 'marbles', 'kmemory'].map((x) => gameById(x)!)} />
       </Section>
 
+      <Section title={t(catById('faith').name)}>
+        <GameGrid games={GAMES.filter((g) => g.cat === 'faith')} />
+      </Section>
+
       <Section title={t(T.daily)}>
         <p className="-mt-3 mb-3 text-soft">{t(done >= 3 ? T.dailyDone : T.dailyText)}</p><DailyList />
       </Section>
@@ -99,7 +103,7 @@ export function Home() {
   )
 }
 
-const LEAD = { kurdish: 'dama', brain: 'puzzle', language: 'letters', math: 'counting', knowledge: 'geo', art: 'coloring' }
+const LEAD = { faith: 'quran', kurdish: 'dama', brain: 'puzzle', language: 'letters', math: 'counting', knowledge: 'geo', art: 'coloring' }
 const Categories = () => {
   const { t } = useT()
   return (

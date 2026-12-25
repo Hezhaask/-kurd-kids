@@ -64,11 +64,6 @@ export const GAMES: Game[] = [
     ['کەو کە دەرکەوت، خێرا دەستی لێ بدە.', 'عندما يظهر الحجل المسه بسرعة.', 'When a partridge pops up, tap it fast.'],
     ['دەست لە ڕێوی مەدە!', 'لا تلمس الثعلب!', 'Don’t tap the fox!'],
   ], { traditional: false, text: ['ئەمە یارییەکی نوێیە بۆ خێرایی دەست و چاو. سەرچاوەیەکی باوەڕپێکراومان بۆ یاسای کۆنی «پەنگە» نەدۆزییەوە، بۆیە ناڵێین یارییەکی کۆنە.', 'لعبة حديثة لسرعة اليد والعين. لم نجد مصدرًا موثوقًا لقواعد «پەنگە» القديمة، لذلك لا ندّعي أنها تراثية.', 'A new game for quick eyes and hands. We found no reliable source for old “Penge” rules, so we don’t claim it is traditional.'] }),
-  g('chess', 'kurdish', 1, ['شەترەنج', 'الشطرنج', 'Chess'], [
-    ['دەست لە داشێک بدە، خانە ڕووناکەکان پیشانت دەدەن بۆ کوێ دەڕوات.', 'المس قطعة لترى أين يمكنها أن تذهب.', 'Tap a piece to see where it can go.'],
-    ['شای بەرامبەر گیر بخە تا ڕێگەی دەربازبوونی نەمێنێت: ئەوە «کش و مات»ە.', 'حاصر ملك الخصم حتى لا يجد مهربًا: «كش مات».', 'Trap the other king so it cannot escape: checkmate.'],
-  ], { traditional: false, text: ['شەترەنج یارییەکی جیهانییە و لە کوردستانیش خۆشەویستە. بە یاسای نێودەوڵەتی دەکرێت.', 'الشطرنج لعبة عالمية محبوبة في كردستان، بالقواعد الدولية.', 'Chess is a world game that is loved in Kurdistan too. International rules.'] }),
-
   g('memory', 'brain', 0, ['جووتەکان بدۆزەرەوە', 'ابحث عن الأزواج', 'Find the pairs'], [['دوو کارت هەڵبگێڕەوە و جووتەکان بدۆزەرەوە.', 'اقلب بطاقتين وابحث عن المتشابهتين.', 'Turn over two cards and find the pairs.']]),
   g('difference', 'brain', 0, ['جیاوازییەکان', 'اكتشف الفروق', 'Find the difference'], [['لە وێنەی خوارەوە دەست لەو شتانە بدە کە جیاوازن.', 'المس الأشياء المختلفة في الصورة السفلى.', 'Tap what is different in the lower picture.']]),
   g('pattern', 'brain', 0, ['نەخشەکە تەواو بکە', 'أكمل النمط', 'Complete the pattern'], [['سەیری ڕیزەکە بکە، دواتر چی دێت؟', 'انظر إلى الصف: ماذا يأتي بعد ذلك؟', 'Look at the row. What comes next?']]),

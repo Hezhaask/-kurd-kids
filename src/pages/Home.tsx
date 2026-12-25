@@ -27,7 +27,7 @@ const T = {
   squawk: ['من قاسپەم! دەستم لێ بدە', 'أنا قاسبة! المسني', 'I’m Qaspa! Tap me'],
 } satisfies Record<string, Tri>
 
-const FEATURED = [['reflex', 'coloring', 'numbers', 'counting'], ['joraben', 'puzzle', 'wordguess', 'challenge'], ['chess', 'sudoku', 'challenge', 'riddles']]
+const FEATURED = [['reflex', 'coloring', 'numbers', 'counting'], ['joraben', 'puzzle', 'wordguess', 'challenge'], ['puzzle', 'sudoku', 'challenge', 'riddles']]
 
 export function DailyList() {
   const { t, n } = useT()

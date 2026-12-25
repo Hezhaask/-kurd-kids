@@ -4,11 +4,11 @@
 
 <div dir="rtl">
 
-KurdKids پلاتفۆرمێکی یاری و فێربوونە بۆ منداڵانی خوار ١٢ ساڵ، بە کوردیی سۆرانی. ٤٠ یاریی تەواوی تێدایە: دامەی کوردەواری، گۆرەویبازی، شەترەنج، پیت و وشەی کوردی، بیرکاری، زانیاری و هونەر. بێ ڕیکلام، بێ چات و بێ کۆکردنەوەی زانیاریی کەسی. دوای یەکەم کردنەوە بێ ئینتەرنێتیش کار دەکات.
+KurdKids پلاتفۆرمێکی یاری و فێربوونە بۆ منداڵانی خوار ١٢ ساڵ، بە کوردیی سۆرانی. ٤٣ یاریی تەواوی تێدایە: دامەی کوردەواری، گۆرەویبازی، پیت و وشەی کوردی، بیرکاری، زانیاری و هونەر. بێ ڕیکلام، بێ چات و بێ کۆکردنەوەی زانیاریی کەسی. دوای یەکەم کردنەوە بێ ئینتەرنێتیش کار دەکات.
 
 </div>
 
-KurdKids is a games and learning app for children under 12, in Kurdish Sorani with optional Arabic and English. It has 44 playable games, works offline after the first visit (only the Quran recitation needs internet), and keeps every child's data on their own device.
+KurdKids is a games and learning app for children under 12, in Kurdish Sorani with optional Arabic and English. It has 43 playable games, works offline after the first visit (only the Quran recitation needs internet), and keeps every child's data on their own device.
 
 | Home | Kurdish games | Dama |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ KurdKids is a games and learning app for children under 12, in Kurdish Sorani wi
 
 | Section | Games |
 | --- | --- |
-| یارییە کوردەوارییەکان Kurdish | Dama, sock game (Joraben), marbles, Kurdish memory, word guessing, partridge reflex game, chess |
+| یارییە کوردەوارییەکان Kurdish | Dama, sock game (Joraben), marbles, Kurdish memory, word guessing, partridge reflex game |
 | ژیری Thinking | Pairs, find the difference, patterns, picture puzzle, shape shadows, number sequences, sudoku, odd one out |
 | زمانی کوردی Language | Letters and tracing, letter and picture, missing letter, riddles, meanings, arrange the letters, picture words |
 | بیرکاری Math | Addition, subtraction, multiplication, division, number bubbles, counting, one-minute race |
@@ -39,7 +39,7 @@ Each game in the Kurdish section says where it comes from before it starts.
 - **The sock game** (Joraben, گۆرەویبازی) is a real winter-night game with five pairs of socks and an oak gall. The scoring is simplified for children. Source: [Traditional Sports](https://www.traditionalsports.org/traditional-sports/asia/jorabin-iran-iraq-turkey-syria.html).
 - **Marbles** is a digital version inspired by alley play, not a record of one set of local rules.
 - **Penge** (یاریی پەنگە) is a new reflex game. No reliable source for older rules was found, so the app does not call it traditional.
-- **Chess**, memory cards and word guessing are international or modern games.
+- Memory cards and word guessing are international or modern games.
 - The riddles were written for this app. They are not collected folk riddles.
 
 ## Privacy and safety
@@ -64,13 +64,13 @@ npm run dev
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Starts a development server |
-| `npm test` | Runs the unit tests: dama and chess rules, sudoku, math, content |
+| `npm test` | Runs the unit tests: dama rules, sudoku, math, content |
 | `npm run build` | Checks types and builds the site into `dist/` |
 | `npm run preview` | Serves the built site at http://localhost:4173 |
 
 Browser tests need Python and Playwright (`pip install playwright && playwright install chromium`):
 
-- `tests/e2e/play.py` plays all 44 games to the result screen. Run it against `npm run dev`.
+- `tests/e2e/play.py` plays all 43 games to the result screen. Run it against `npm run dev`.
 - `tests/e2e/app.py` checks rewards, the shop, the parent section, the time limit, five screen sizes and offline use. Run it against `npm run preview`.
 
 ## Deploy
@@ -84,7 +84,7 @@ The build uses relative paths, so `dist/` also works on any static host.
 ```
 src/
   data/        games, words, riddles and questions
-  engine/      dama, chess, sudoku and math, with no interface code
+  engine/      dama, sudoku and math, with no interface code
   games/       one component per game, plus the shared quiz
   art/         pictures (img/) and the few drawings made in code
   pages/       home, play, prizes, progress, parents, about

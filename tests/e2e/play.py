@@ -183,7 +183,7 @@ def surah(p):
         else: p.wait_for_timeout(150)
     until_over(p, act)
 
-PLAY = {**globals(), 'wudu': guide, 'salah': guide, 'seerah': guide, 'quran': surah, 'dama': board, 'chess': board, 'kmemory': memory}
+PLAY = {**globals(), 'wudu': guide, 'salah': guide, 'seerah': guide, 'quran': surah, 'dama': board, 'kmemory': memory}
 
 def main():
     age = int(sys.argv[1]) if len(sys.argv) > 1 else 1

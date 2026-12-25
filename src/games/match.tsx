@@ -1,10 +1,9 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { RotateCcw, Undo2 } from 'lucide-react'
 import { UI, useT } from '../lib/i18n'
 import type { Age } from '../lib/util'
 import { Choice } from '../components/ui'
-import { Avatar, Qaspa } from '../art/animals'
-import { useProfile } from '../lib/store'
+import { Qaspa } from '../art/animals'
 
 export type Mode = 'cpu' | 'friend'
 export type Level = 0 | 1 | 2
@@ -38,25 +37,6 @@ export function Setup({ age, onStart, askNames }: { age: Age; onStart: (m: Mode,
 
 export const matchStars = (result: 1 | -1 | 'draw', mode: Mode, level: Level, age: Age) =>
   mode === 'friend' ? 2 : result === 1 ? (level >= Math.min(age, 1) ? 3 : 2) : result === 'draw' ? 2 : 1
-
-export function MatchBar({ mode, turn, over, mine, theirs, chips }: { mode: Mode; turn: 1 | -1; over: ReactNode; mine: ReactNode; theirs: ReactNode; chips: [string, string] }) {
-  const { t } = useT()
-  const p = useProfile()!
-  const seat = (on: boolean, face: ReactNode, chip: string, extra: ReactNode) => (
-    <div className={`flex items-center gap-2 rounded-2xl p-1.5 pe-3 ${on ? 'bg-sun' : 'bg-white ring-2 ring-line ring-inset'}`}>
-      {face}<i className="size-5 rounded-full ring-2 ring-stone-500" style={{ background: chip }} /><b className="font-kufi">{extra}</b>
-    </div>
-  )
-  return (
-    <div className="mb-3">
-      <div className="flex items-center justify-between gap-2">
-        {seat(!over && turn === 1, <Avatar id={p.avatar} size={42} />, chips[0], mine)}
-        {seat(!over && turn === -1, mode === 'cpu' ? <Avatar id="qaspa" size={42} /> : <Avatar id="fox" size={42} />, chips[1], theirs)}
-      </div>
-      <p aria-live="polite" className="mt-2 min-h-8 text-center font-kufi text-lg font-bold">{over || (turn === 1 ? t(UI.yourTurn) : mode === 'cpu' ? t(UI.cpuTurn) : t(['نۆرەی هاوڕێکەتە', 'دور صديقك', 'Your friend’s turn']))}</p>
-    </div>
-  )
-}
 
 export function MatchTools({ onUndo, canUndo, onRestart }: { onUndo: () => void; canUndo: boolean; onRestart: () => void }) {
   const { t } = useT()

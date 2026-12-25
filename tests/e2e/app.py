@@ -43,7 +43,7 @@ with sync_playwright() as pw:
         for r in PAGES: page.goto(f'{URL}#/{r}'); measure(r)
         for g in GAMES:
             page.goto(f'{URL}#/play/{g}'); page.click('[data-start]'); page.wait_for_timeout(120)
-            if g in ('dama', 'chess'): page.click('[data-go]')
+            if g == 'dama': page.click('[data-go]')
             measure(g)
         check(not wide and not errors, f'layout {w}x{h} {lang} {wide} {errors[:2]}')
         ctx.close()

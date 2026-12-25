@@ -1,4 +1,3 @@
-import * as chess from './chess'
 import * as dama from './dama'
 import type { Job } from './ai.worker'
 
@@ -25,6 +24,4 @@ async function ask<M>(job: Job, here: () => M): Promise<M> {
   return m === undefined ? here() : (m as M)
 }
 export const damaMove = (board: dama.Board, side: dama.Side, level: 0 | 1 | 2) =>
-  ask({ id: ++seq, game: 'dama', board, side, level }, () => dama.bestMove(board, side, level, 300))
-export const chessMove = (pos: chess.Pos, level: 0 | 1 | 2) =>
-  ask({ id: ++seq, game: 'chess', pos, level }, () => chess.bestMove(pos, level, 300))
+  ask({ id: ++seq, board, side, level }, () => dama.bestMove(board, side, level, 300))

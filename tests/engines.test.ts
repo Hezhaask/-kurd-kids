@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
 import * as dama from '../src/engine/dama'
-import * as chess from '../src/engine/chess'
 import { makeSudoku, solve, conflicts } from '../src/engine/sudoku'
 import type { Age } from '../src/lib/util'
 
@@ -62,30 +61,6 @@ describe('dama', () => {
     }
     expect(score).toBeGreaterThan(1)
   }, 60000)
-})
-
-describe('chess', () => {
-  const perft = (p: chess.Pos, d: number): number => {
-    const m = chess.legalMoves(p)
-    return d === 1 ? m.length : m.reduce((n, x) => n + perft(chess.apply(p, x), d - 1), 0)
-  }
-  it('matches the known move counts (perft)', () => {
-    expect([1, 2, 3].map((d) => perft(chess.start(), d))).toEqual([20, 400, 8902])
-    const kiwi = chess.fromFen('r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq -')
-    expect([1, 2, 3].map((d) => perft(kiwi, d))).toEqual([48, 2039, 97862])
-    const ends = chess.fromFen('8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - -')
-    expect([1, 2, 3, 4].map((d) => perft(ends, d))).toEqual([14, 191, 2812, 43238])
-    const promo = chess.fromFen('r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq -')
-    expect([1, 2, 3].map((d) => perft(promo, d))).toEqual([6, 264, 9467])
-  }, 60000)
-  it('sees checkmate and stalemate', () => {
-    expect(chess.outcome(chess.fromFen('rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq -'))).toBe(-1)
-    expect(chess.outcome(chess.fromFen('7k/5Q2/6K1/8/8/8/8/8 b - -'))).toBe('draw')
-  })
-  it('AI finds mate in one', () => {
-    const p = chess.fromFen('6k1/5ppp/8/8/8/8/5PPP/R5K1 w - -')
-    expect(chess.outcome(chess.apply(p, chess.bestMove(p, 2)!))).toBe(1)
-  })
 })
 
 describe('sudoku', () => {

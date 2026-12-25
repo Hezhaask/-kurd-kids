@@ -60,7 +60,6 @@
     --m: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 24px 100%;
     -webkit-mask: var(--m); mask: var(--m);
   }
-  .board { width: min(100%, 520px, calc(100dvh - 290px)); min-width: 290px; aspect-ratio: 1; margin-inline: auto; }
   /* Dama: the board takes all the room there is. Upright, the players sit above and below it; on a wide screen at its sides. */
   .dama-table { --b: min(100%, calc(100dvh - 22.5rem)); display: grid; justify-items: center; gap: .7rem; }
   .dama-table > :last-child { margin-top: .2rem; }

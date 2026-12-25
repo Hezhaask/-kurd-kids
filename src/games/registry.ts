@@ -25,7 +25,6 @@ export const REGISTRY: Record<string, LazyExoticComponent<ComponentType<GameProp
   kmemory: from(memory, 'KurdishMemory'),
   wordguess: from(() => import('./WordGuess')),
   reflex: from(() => import('./Reflex')),
-  chess: from(() => import('./Chess')),
 
   memory: from(memory, 'Memory'),
   difference: from(() => import('./Difference')),

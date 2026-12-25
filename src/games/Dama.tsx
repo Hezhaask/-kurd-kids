@@ -4,15 +4,32 @@ import { damaMove } from '../engine/ai'
 import { UI, useT } from '../lib/i18n'
 import { play } from '../lib/sound'
 import { range, wait } from '../lib/util'
-import { MatchBar, MatchTools, Setup, matchStars, useAlive, type Level, type Mode } from './match'
+import { NICKS } from '../lib/rewards'
+import { useProfile } from '../lib/store'
+import { pic } from '../art/pic'
+import { Avatar } from '../art/animals'
+import { MatchTools, Setup, matchStars, seatNames, useAlive, type Level, type Mode } from './match'
 import type { GameProps } from './types'
 
 interface Snap { b: number[]; ids: number[]; side: Side; keys: string[]; quiet: number }
 const fresh = (): Snap => { const b = startBoard(); return { b, ids: b.map((p, i) => (p ? i + 1 : 0)), side: 1, keys: [], quiet: 0 } }
 
+const art = (v: number) => pic(`dama-${v > 0 ? 'white' : 'red'}-${Math.abs(v) === 2 ? 'king' : 'man'}`)
+
+/** A player's own place at the table: face, name, what to do now, and the pieces taken so far. */
+function Seat({ side, name, avatar, turn, text, taken, turned }: { side: Side; name: string; avatar: string; turn: boolean; text: string; taken: number; turned?: boolean }) {
+  return (
+    <div data-seat={side} className={`dama-seat ${turned ? 'rotate-180' : ''} ${turn ? 'bg-sun' : 'bg-white ring-2 ring-line ring-inset'}`}>
+      <span className="relative shrink-0"><Avatar id={avatar} size={54} /><img src={art(side)} alt="" className="absolute -bottom-1.5 -end-2 size-7" /></span>
+      <span className="grid min-w-0 flex-1"><b className="truncate font-kufi leading-snug">{name}</b><span aria-live="polite" className="min-h-6 truncate font-semibold">{text}</span></span>
+      <span className="dama-taken" aria-hidden="true">{range(taken).map((i) => <img key={i} src={art(-side)} alt="" />)}</span>
+    </div>
+  )
+}
+
 export default function Dama({ age, finish }: GameProps) {
   const [cfg, setCfg] = useState<{ mode: Mode; level: Level } | null>(null)
-  return cfg ? <Table {...cfg} age={age} finish={finish} /> : <Setup age={age} onStart={(mode, level) => setCfg({ mode, level })} />
+  return cfg ? <Table {...cfg} age={age} finish={finish} /> : <Setup age={age} askNames onStart={(mode, level) => setCfg({ mode, level })} />
 }
 
 function Table({ mode, level, age, finish }: GameProps & { mode: Mode; level: Level }) {
@@ -101,40 +118,43 @@ function Table({ mode, level, age, finish }: GameProps & { mode: Mode; level: Le
   }
   const restart = () => { game.current++; setS(fresh()); setPast([]); setPath([]); setBusy(false); setLast([]) }
 
-  const over = result && (result === 'draw' ? t(UI.draw) : result === 1 ? t(UI.youWon) : mode === 'cpu' ? t(UI.youLost) : t(['هاوڕێکەت بردیەوە!', 'فاز صديقك!', 'Your friend won!']))
+  const p = useProfile()!
+  const friend = mode === 'friend'
+  const names: Record<Side, string> = { 1: (friend && seatNames[0]) || t(NICKS[p.nick]), [-1]: friend ? seatNames[1] || t(['هاوڕێکەم', 'صديقي', 'My friend']) : t(['قاسپە', 'قاسبة', 'Qaspa']) } as Record<Side, string>
+  const say = (side: Side) => {
+    if (result) return result === 'draw' ? t(UI.draw) : result === side ? t(UI.youWon) : side === 1 && !friend ? t(UI.youLost) : t(['ئەمجارە نەبوو', 'ليس هذه المرة', 'Not this time'])
+    if (s.side !== side) return ''
+    if (side === -1 && !friend) return t(UI.cpuTurn)
+    return human && mustTake ? t(['دەبێت بیخۆیت!', 'الأكل إجباري!', 'You must take!']) : t(UI.yourTurn)
+  }
+  const seat = (side: Side) => <Seat side={side} name={names[side]} avatar={side === 1 ? p.avatar : friend ? (p.avatar === 'fox' ? 'rabbit' : 'fox') : 'qaspa'} turn={!result && s.side === side} text={say(side)} taken={16 - count(s.b, -side as Side)} turned={friend && side === -1} />
   const pieces = range(64).filter((i) => s.ids[i]).sort((a, b) => s.ids[a] - s.ids[b])
   return (
-    <div>
-      <MatchBar mode={mode} turn={s.side} over={over} chips={['#fff8e6', '#7f1d1d']} mine={n(count(s.b, 1))} theirs={n(count(s.b, -1))} />
-      <div className="board relative overflow-hidden rounded-2xl p-[3%]" dir="ltr" style={{ background: '#7c4a22' }} data-board="dama" data-side={s.side} data-busy={busy || undefined}>
-        <div className="relative grid size-full grid-cols-8 grid-rows-8 bg-[#f0cf96]">
+    <div className="dama-table">
+      {seat(-1)}
+      <div className="dama-board" dir="ltr" style={{ backgroundImage: `url(${pic('dama-board')})` }} data-board="dama" data-side={s.side} data-busy={busy || undefined}>
+        <div className="absolute inset-[5.26%] grid grid-cols-8 grid-rows-8">
           {range(64).map((i) => {
             const can = human && !path.length && moves.some((m) => m.path[0] === i)
+            const to = targets.includes(i)
             return (
-              <button key={i} data-sq={i} data-can={can || undefined} data-to={targets.includes(i) || undefined} onClick={() => tap(i)} aria-label={`${n((i % 8) + 1)}، ${n(8 - (i >> 3))}`}
-                className="relative" style={{ boxShadow: 'inset 0 0 0 1px #b98848', background: last.includes(i) ? '#e7b766' : undefined }}>
-                {targets.includes(i) && <span className="absolute inset-[30%] rounded-full bg-leaf" />}
+              <button key={i} data-sq={i} data-can={can || undefined} data-to={to || undefined} onClick={() => tap(i)} aria-label={`${n((i % 8) + 1)}، ${n(8 - (i >> 3))}`}
+                className="relative" style={{ background: path[path.length - 1] === i ? '#fde04799' : last.includes(i) ? '#fff3' : undefined, boxShadow: can && mustTake ? 'inset 0 0 0 4px #ea580c' : undefined }}>
+                {to && <span className="absolute inset-[29%] rounded-full bg-[#22c55e] ring-4 ring-white/80" />}
               </button>
             )
           })}
           {pieces.map((i) => {
-            const v = s.b[i]
             const on = path[path.length - 1] === i
-            const must = human && mustTake && !path.length && moves.some((m) => m.path[0] === i)
             return (
-              <div key={s.ids[i]} className="pointer-events-none absolute size-[12.5%] p-[1.1%] transition-all duration-[260ms]" style={{ left: `${(i % 8) * 12.5}%`, top: `${(i >> 3) * 12.5}%`, zIndex: on ? 2 : 1, transform: on ? 'translateY(-8%) scale(1.08)' : undefined }}>
-                <svg viewBox="0 0 60 60" className="size-full overflow-visible">
-                  <circle cx="30" cy="34" r="25" fill="#0004" />
-                  <circle cx="30" cy="30" r="25" fill={v > 0 ? '#fff8e6' : '#7f1d1d'} stroke={on ? '#16a34a' : must ? '#ea580c' : v > 0 ? '#cdb98c' : '#4c0f0f'} strokeWidth={on || must ? 5 : 3} />
-                  <path d="M30 14 46 30 30 46 14 30Z" fill="none" stroke={v > 0 ? '#d9b56b' : '#c65353'} strokeWidth="3" />
-                  {Math.abs(v) === 2 && <path d="M13 42V19l9 8 8-14 8 14 9-8v23Z" fill="#facc15" stroke="#8a5b06" strokeWidth="2.5" strokeLinejoin="round" />}
-                </svg>
+              <div key={s.ids[i]} className="pointer-events-none absolute grid size-[12.5%] place-items-center transition-all duration-[260ms]" style={{ left: `${(i % 8) * 12.5}%`, top: `${(i >> 3) * 12.5}%`, zIndex: on ? 2 : 1, transform: on ? 'translateY(-9%) scale(1.12)' : undefined }}>
+                <img src={art(s.b[i])} alt="" draggable={false} className="w-[93%]" style={{ filter: 'drop-shadow(0 .28em .22em #0009)' }} />
               </div>
             )
           })}
         </div>
       </div>
-      <p className="mt-3 min-h-7 text-center font-semibold text-[#b45309]">{human && mustTake && t(['دەبێت بیخۆیت!', 'الأكل إجباري!', 'You must take!'])}</p>
+      {seat(1)}
       <MatchTools onUndo={undo} canUndo={past.length > 0 && !result && path.length < 2 && !(busy && mode === 'friend')} onRestart={restart} />
     </div>
   )

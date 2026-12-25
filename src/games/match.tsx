@@ -9,8 +9,11 @@ import { useProfile } from '../lib/store'
 export type Mode = 'cpu' | 'friend'
 export type Level = 0 | 1 | 2
 
-/** Asks who to play against before a board game. */
-export function Setup({ age, onStart }: { age: Age; onStart: (m: Mode, l: Level) => void }) {
+/** What two players called themselves. Kept only while the app is open and never saved. */
+export const seatNames: [string, string] = ['', '']
+
+/** Asks who to play against before a board game, and with askNames also what the two players are called. */
+export function Setup({ age, onStart, askNames }: { age: Age; onStart: (m: Mode, l: Level) => void; askNames?: boolean }) {
   const { t } = useT()
   const [mode, setMode] = useState<Mode>('cpu')
   const [level, setLevel] = useState<Level>(age)
@@ -19,6 +22,15 @@ export function Setup({ age, onStart }: { age: Age; onStart: (m: Mode, l: Level)
       <Qaspa size={150} className="mx-auto" wave />
       <Choice label={t(UI.start)} value={mode} onChange={setMode} options={[{ v: 'cpu', name: t(UI.vsCpu) }, { v: 'friend', name: t(UI.vsFriend) }]} />
       {mode === 'cpu' && <Choice label={t(UI.level)} value={level} onChange={setLevel} options={[{ v: 0, name: t(UI.easy) }, { v: 1, name: t(UI.medium) }, { v: 2, name: t(UI.hard) }]} />}
+      {askNames && mode === 'friend' && (
+        <div className="grid grid-cols-2 gap-3">
+          {[0, 1].map((i) => (
+            <label key={i} className="grid gap-1.5 font-kufi text-sm font-bold">{t(i ? ['یاریزانی سەرەوە', 'اللاعب في الأعلى', 'Top player'] : ['یاریزانی خوارەوە', 'اللاعب في الأسفل', 'Bottom player'])}
+              <input data-name={i} defaultValue={seatNames[i]} maxLength={14} autoComplete="off" placeholder={t(['ناو', 'الاسم', 'Name'])} onChange={(e) => { seatNames[i] = e.target.value.trim() }} className="h-14 w-full min-w-0 rounded-2xl bg-white px-3 text-center text-lg ring-2 ring-line ring-inset" />
+            </label>
+          ))}
+        </div>
+      )}
       <button className="btn text-xl" onClick={() => onStart(mode, level)} data-go>{t(UI.start)}</button>
     </div>
   )

@@ -61,6 +61,30 @@
     -webkit-mask: var(--m); mask: var(--m);
   }
   .board { width: min(100%, 520px, calc(100dvh - 290px)); min-width: 290px; aspect-ratio: 1; margin-inline: auto; }
+  /* Dama: the board takes all the room there is. Upright, the players sit above and below it; on a wide screen at its sides. */
+  .dama-table { --b: min(100%, calc(100dvh - 22.5rem)); display: grid; justify-items: center; gap: .7rem; }
+  .dama-table > :last-child { margin-top: .2rem; }
+  .dama-board { position: relative; width: var(--b); min-width: min(100%, 18rem); aspect-ratio: 1; background: center / 100% 100%; border-radius: 1.2%; box-shadow: 0 12px 30px #0005; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  .dama-seat { @apply flex items-center gap-4 rounded-3xl p-2.5 pe-4; width: max(var(--b), min(100%, 18rem)); }
+  .dama-seat b { font-size: 1.125rem; } .dama-seat [aria-live] { font-size: .875rem; line-height: 1.5rem; }
+  .dama-taken { display: flex; flex-wrap: wrap; justify-content: flex-end; max-width: 42%; padding-inline-start: .8rem; }
+  .dama-taken img { width: 1.6rem; max-width: none; flex: none; margin-inline-start: -.8rem; margin-block: -.15rem; }
+  @media (max-width: 22rem) { .dama-seat { gap: .7rem; } .dama-taken img { width: 1.25rem; } }
+  @media (min-width: 44rem) and (min-height: 44rem) {
+    .dama-seat b { font-size: 1.6rem; } .dama-seat [aria-live] { font-size: 1.15rem; line-height: 1.7; }
+    .dama-taken img { width: 2.2rem; margin-inline-start: -1rem; } .dama-taken { padding-inline-start: 1rem; }
+  }
+  @media (min-aspect-ratio: 11/10) {
+    .page:has(.dama-table) { max-width: none; padding-block: .6rem; }
+    .dama-table { --b: min(100dvh - 5.4rem, 100vw - 25rem); grid-template: 'top board .' 1fr 'tools board low' auto / minmax(0, 1fr) auto minmax(0, 1fr); gap: 0 1.1rem; }
+    .dama-board { grid-area: board; min-width: 0; }
+    .dama-seat { width: 100%; max-width: 17rem; flex-direction: column; text-align: center; gap: .5rem; padding: .8rem; justify-self: center; align-self: start; }
+    .dama-seat > :nth-child(2) { width: 100%; }
+    .dama-seat:first-child { grid-area: top; } .dama-board + .dama-seat { grid-area: low; align-self: end; }
+    .dama-table > :last-child { grid-area: tools; flex-direction: column; align-items: stretch; align-self: end; margin: 0; }
+    .dama-taken { max-width: none; justify-content: center; min-height: 1.6rem; }
+  }
+  @media (min-aspect-ratio: 11/10) and (max-height: 32rem) { .dama-seat { padding: .5rem; gap: .2rem; } .dama-taken img { width: 1.1rem; margin-inline-start: -.55rem; } }
   .page { @apply mx-auto w-full max-w-5xl px-4 pb-32 pt-4 md:pb-16; }
 }
 

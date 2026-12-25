@@ -110,3 +110,11 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* The certificate prints alone on one A4 page on its side. */
+@media print {
+  @page { size: A4 landscape; margin: 0; }
+  html:has(.certificate), body:has(.certificate) { height: 100%; overflow: hidden; }
+  body:has(.certificate) * { visibility: hidden; }
+  body:has(.certificate) [data-sheet] { visibility: visible; position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: contain; }
+}

@@ -1,5 +1,5 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
-import { ShieldCheck, Trash2, UserPlus } from 'lucide-react'
+import { Award, ShieldCheck, Trash2, UserPlus } from 'lucide-react'
 import { CATEGORIES, gameById } from '../data/games'
 import { AGES, LANGS, LANG_NAMES, UI, useT, type Lang, type Tri } from '../lib/i18n'
 import { NICKS } from '../lib/rewards'
@@ -7,6 +7,7 @@ import { emptyDay, hashPin, minutesLeft, patchProfile, removeProfile, setState, 
 import { between, dayKey, range, type Age } from '../lib/util'
 import { Avatar } from '../art/animals'
 import { Choice, PageTitle, Stars } from '../components/ui'
+import { BackupBox } from '../components/BackupBox'
 import { Welcome } from './Welcome'
 
 const T = {
@@ -123,6 +124,8 @@ function Dashboard() {
           {Object.keys(p.plays).length ? <ul className="grid max-h-72 gap-1.5 overflow-y-auto pe-1">{Object.entries(p.plays).sort((a, b) => b[1] - a[1]).map(([id, k]) => { const g = gameById(id); return g && <li key={id} className="flex items-center gap-2 border-b border-line py-1.5"><span className="me-auto">{t(g.title)}</span><span className="text-soft">{n(k)}×</span><Stars n={p.best[id] ?? 0} size={15} /></li> })}</ul> : <p className="text-soft">{t(['هێشتا هیچ یارییەک تەواو نەکراوە.', 'لم تكتمل أي لعبة بعد.', 'No games finished yet.'])}</p>}
           <p className="mt-3 font-kufi font-bold">{n(totalStars(p))} {t(UI.stars)}، {n(Object.keys(p.badges).length)} {t(['مەدالیا', 'وسام', 'badges'])}</p>
         </Box>
+        <Box title={t(['پاشەکەوت و گواستنەوە', 'الحفظ والنقل', 'Backup and transfer'])}><BackupBox /></Box>
+        <Box title={t(['بڕوانامە', 'الشهادة', 'Certificate'])}><p className="-mt-2 mb-4 text-sm text-soft">{t(['بڕوانامەیەکی جوان بۆ منداڵەکەت چاپ بکە.', 'اطبع شهادة جميلة لطفلك.', 'Print a beautiful certificate for your child.'])}</p><a className="btn btn-plain btn-sm" href="#/certificate"><Award size={20} />{t(['بیبینە', 'اعرضها', 'Open'])}</a></Box>
         <Box title={t(T.age)}><Choice label={t(T.age)} value={p.age} onChange={(age) => set({ age: age as Age })} options={AGES.map((a, i) => ({ v: i, name: t(a.range) }))} /></Box>
         <Box title={`${t(T.sound)}، ${t(UI.language)}`}>
           <Choice label={t(T.sound)} value={s.sound ? 1 : 0} onChange={(v) => setState({ sound: !!v })} options={[{ v: 1, name: t(T.on) }, { v: 0, name: t(T.off) }]} />

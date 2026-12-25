@@ -8,6 +8,9 @@ unlockSound()
 
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)
 
+// Asks the browser not to clear the children's progress when the device runs low on space.
+void navigator.storage?.persist?.().catch(() => undefined)
+
 if (import.meta.env.PROD) {
   addEventListener('load', () => {
     try {

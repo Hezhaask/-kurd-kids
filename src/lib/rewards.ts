@@ -39,6 +39,8 @@ export const BADGES: Badge[] = [
   { id: 'daily', icon: '☀️', name: ['پاڵەوانی ڕۆژ', 'بطل اليوم', 'Hero of the day'], how: ['ئاڵنگاریی ڕۆژێک تەواو بکە', 'أكمل تحدي يوم كامل', 'Finish one daily challenge'], earned: (p) => p.dailyDone >= 1 },
   { id: 'wudu', icon: '💧', name: ['پاک و خاوێن', 'طاهر ونظيف', 'Clean and ready'], how: ['لە دەستنوێژ ٣ ئەستێرە بهێنە', 'احصل على ٣ نجوم في الوضوء', 'Get 3 stars in wudu'], earned: (p) => p.best.wudu === 3 },
   { id: 'salah', icon: '🕌', name: ['نوێژخوێنی بچووک', 'المصلي الصغير', 'Little worshipper'], how: ['لە نوێژ ٣ ئەستێرە بهێنە', 'احصل على ٣ نجوم في الصلاة', 'Get 3 stars in prayer'], earned: (p) => p.best.salah === 3 },
+  { id: 'adhkar', icon: '🤲', name: ['زمانی نوێژ', 'لسان الصلاة', 'Words of prayer'], how: ['هەر ٥ دەقەکەی نوێژ فێر ببە', 'تعلّم نصوص الصلاة الخمسة', 'Learn all 5 texts of the prayer'], earned: (p) => Object.keys(p.adhkar ?? {}).length >= 5 },
+  { id: 'reader', icon: '📚', name: ['خوێنەری باش', 'قارئ جيد', 'Good reader'], how: ['٥ چیرۆک بخوێنەرەوە', 'اقرأ ٥ قصص', 'Read 5 stories'], earned: (p) => (p.plays.story ?? 0) >= 5 },
   { id: 'surah1', icon: '📖', name: ['یەکەم سورەت', 'أول سورة', 'First surah'], how: ['سورەتێک لەبەر بکە', 'احفظ سورة واحدة', 'Memorize one surah'], earned: (p) => Object.keys(p.surahs ?? {}).length >= 1 },
   { id: 'surah5', icon: '🥉', name: ['٥ سورەت', '٥ سور', '5 surahs'], how: ['٥ سورەت لەبەر بکە', 'احفظ ٥ سور', 'Memorize 5 surahs'], earned: (p) => Object.keys(p.surahs ?? {}).length >= 5 },
   { id: 'surah11', icon: '🥈', name: ['١١ سورەت', '١١ سورة', '11 surahs'], how: ['١١ سورەت لەبەر بکە', 'احفظ ١١ سورة', 'Memorize 11 surahs'], earned: (p) => Object.keys(p.surahs ?? {}).length >= 11 },

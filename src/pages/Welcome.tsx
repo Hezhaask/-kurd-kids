@@ -6,6 +6,7 @@ import { play } from '../lib/sound'
 import type { Age } from '../lib/util'
 import { go } from '../lib/router'
 import { Avatar, Qaspa } from '../art/animals'
+import { BackupBox } from '../components/BackupBox'
 import { pic } from '../art/pic'
 import { Band } from '../art/scene'
 
@@ -38,6 +39,7 @@ export function Welcome({ onDone }: { onDone?: () => void }) {
         <div className="flex flex-wrap justify-center gap-2">{NICKS.map((x, i) => <button key={i} aria-pressed={nick === i} onClick={() => { play('tap'); setNick(i) }} className={`min-h-12 rounded-2xl px-4 font-kufi text-sm font-bold ${ring(nick === i)}`}>{t(x)}</button>)}</div>
         <button className="btn mt-9 w-full text-xl" style={{ minHeight: 68 }} disabled={age === null} data-enter onClick={() => { addProfile(nick, avatar, age!); play('mascot'); go(''); scrollTo(0, 0); onDone?.() }}>{t(UI.start)}</button>
         <p className="mt-4 text-soft">{t(T.safe)}</p>
+        {!onDone && <div className="mt-3"><BackupBox compact /></div>}
       </div>
     </main>
   )

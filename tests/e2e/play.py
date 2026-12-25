@@ -183,6 +183,19 @@ def surah(p):
         else: p.wait_for_timeout(150)
     until_over(p, act)
 
+def adhkar(p):
+    p.click('[data-lesson=tashahhud]'); p.click('[data-totest]')
+    until_over(p, tiles(p))
+
+def tiles(p):
+    def act():
+        nos = [int(x.get_attribute('data-tile-no')) for x in p.locator('[data-tile-no]:not([disabled])').all()]
+        if nos: p.locator(f'[data-tile-no="{min(nos)}"]').click(timeout=1500)
+        else: p.wait_for_timeout(150)
+    return act
+
+def story(p): p.click('[data-read]'); quiz(p)
+
 PLAY = {**globals(), 'wudu': guide, 'salah': guide, 'seerah': guide, 'quran': surah, 'dama': board, 'kmemory': memory}
 
 def main():

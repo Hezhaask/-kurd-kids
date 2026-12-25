@@ -19,7 +19,7 @@ export const ayahMark = (n: number) => `\u06DD${String(n).replace(/\d/g, (d) => 
  * Splits a surah into exercises of about three to six tiles. Very short ayahs are joined with the next one, and long
  * ayahs are cut into groups of words. Joining all tiles again always gives the whole surah in order.
  */
-export function exercises(s: Surah): string[][] {
+export function exercises(s: Surah, marks = true): string[][] {
   const out: string[][] = []
   let hold: string[] = []
   s.v.forEach((text, i) => {
@@ -27,7 +27,7 @@ export function exercises(s: Surah): string[][] {
     const size = Math.ceil(words.length / 6)
     const tiles: string[] = []
     for (let k = 0; k < words.length; k += size) tiles.push(words.slice(k, k + size).join(' '))
-    tiles[tiles.length - 1] += ' ' + ayahMark(i + 1)
+    if (marks) tiles[tiles.length - 1] += ' ' + ayahMark(i + 1)
     hold.push(...tiles)
     if (hold.length >= 3) { out.push(hold); hold = [] }
   })

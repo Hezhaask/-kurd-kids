@@ -36,6 +36,8 @@ export const GAMES: Game[] = [
     ['٩ هەنگاوەکە یەک بە یەک ببینە.', 'شاهد الخطوات التسع واحدة واحدة.', 'See the nine steps one at a time.'], ['پاشان بڵێ دوای هەر هەنگاوێک چی دێت.', 'ثم قل ماذا يأتي بعد كل خطوة.', 'Then say what comes after each step.']]),
   g('salah', 'faith', 0, ['نوێژ هەنگاو بە هەنگاو', 'الصلاة خطوة بخطوة', 'Prayer step by step'], [
     ['٩ هەنگاوەکە یەک بە یەک ببینە و زیکرەکان فێر ببە.', 'شاهد الخطوات التسع وتعلّم الأذكار.', 'See the nine steps one at a time and learn the words.'], ['پاشان بڵێ دوای هەر هەنگاوێک چی دێت.', 'ثم قل ماذا يأتي بعد كل خطوة.', 'Then say what comes after each step.']]),
+  g('adhkar', 'faith', 0, ['وتەکانی نوێژ', 'ما نقوله في الصلاة', 'What we say in prayer'], [
+    ['فاتیحە، تەحیات، سەڵاوات و زیکری دوای نوێژ، لەگەڵ واتاکانیان.', 'الفاتحة والتشهد والصلاة على النبي ﷺ وأذكار بعد الصلاة، مع معانيها.', 'Al-Fatiha, the tashahhud, the prayer upon the Prophet ﷺ and the words after prayer, with their meanings.'], ['بیانخوێنەرەوە، پاشان وشەکان بە ڕیز دابنێ.', 'اقرأها، ثم رتّب الكلمات.', 'Read them, then put the words in order.']]),
   g('seerah', 'faith', 0, ['ژیانی پێغەمبەرمان ﷺ', 'سيرة نبينا ﷺ', 'The life of our Prophet ﷺ'], [
     ['١١ چیرۆکی کورت بخوێنەرەوە.', 'اقرأ ١١ قصة قصيرة.', 'Read 11 short stories.'], ['پاشان وەڵامی چەند پرسیارێک بدەرەوە.', 'ثم أجب عن بعض الأسئلة.', 'Then answer a few questions.']]),
 
@@ -81,6 +83,8 @@ export const GAMES: Game[] = [
   g('arrange', 'language', 1, ['پیتەکان ڕێک بخە', 'رتّب الحروف', 'Arrange the letters'], [['بە ڕیز دەست لە پیتەکان بدە تا ناوی وێنەکە دروست ببێت.', 'المس الحروف بالترتيب لتكوّن اسم الصورة.', 'Tap the letters in order to spell the picture’s name.']]),
   g('vocab', 'language', 0, ['فەرهەنگی وێنەیی', 'مفردات مصورة', 'Picture words'], [['وشەکە بخوێنەرەوە و وێنە ڕاستەکە هەڵبژێرە.', 'اقرأ الكلمة واختر الصورة الصحيحة.', 'Read the word and choose the right picture.']]),
 
+  g('story', 'language', 2, ['چیرۆک و تێگەیشتن', 'قصة وفهم', 'Read and understand'], [['چیرۆکێکی کورت بە کوردی بخوێنەرەوە.', 'اقرأ قصة قصيرة بالكردية.', 'Read a short story in Kurdish.'], ['پاشان وەڵامی پرسیارەکان بدەرەوە.', 'ثم أجب عن الأسئلة.', 'Then answer the questions.']]),
+  g('grammar', 'language', 2, ['ڕێزمانی کوردی', 'قواعد الكردية', 'Kurdish grammar'], [['ناو، کردار، ئاوەڵناو، کۆ و کاتەکان بناسە.', 'تعرّف على الاسم والفعل والصفة والجمع والأزمنة.', 'Find nouns, verbs, adjectives, plurals and tenses.'], ['دوای هەر وەڵامێک هۆکارەکەی دەنووسرێت.', 'بعد كل جواب ترى السبب.', 'After each answer you see why.']]),
   g('add', 'math', 0, ['کۆکردنەوە', 'الجمع', 'Addition'], [['هەردوو ژمارەکە کۆ بکەرەوە.', 'اجمع العددين.', 'Add the two numbers.']]),
   g('sub', 'math', 0, ['لێدەرکردن', 'الطرح', 'Subtraction'], [['چەند دەمێنێتەوە؟', 'كم يبقى؟', 'How many are left?']]),
   g('mul', 'math', 1, ['لێکدان', 'الضرب', 'Multiplication'], [['کۆمەڵەکان بژمێرە و لێکیان بدە.', 'عُدّ المجموعات ثم اضرب.', 'Count the groups and multiply.']]),
@@ -89,6 +93,7 @@ export const GAMES: Game[] = [
   g('counting', 'math', 0, ['بیژمێرە', 'عُدّ', 'Count them'], [['چەند دانە دەبینیت؟', 'كم عددها؟', 'How many can you see?']]),
   g('challenge', 'math', 1, ['پێشبڕکێی بیرکاری', 'سباق الحساب', 'Math race'], [['لە یەک خولەکدا چەندت پێ دەکرێت وەڵامی ڕاست بدەرەوە.', 'أجب عن أكبر عدد ممكن خلال دقيقة.', 'Answer as many as you can in one minute.'], ['بە هەر وەڵامێکی ڕاست بزنەکە بەرز دەبێتەوە بۆ لووتکە.', 'مع كل إجابة صحيحة يصعد الماعز نحو القمة.', 'Each right answer takes the goat up the mountain.']]),
 
+  g('wordmath', 'math', 2, ['بیرکاریی ڕۆژانە', 'مسائل من الحياة', 'Everyday word problems'], [['پرسیارەکە بە وردی بخوێنەرەوە.', 'اقرأ المسألة جيدًا.', 'Read the problem carefully.'], ['دوو هەنگاوی دەوێت. کاغەز و پێنووس بەکاربهێنە.', 'تحتاج إلى خطوتين. استخدم ورقة وقلمًا.', 'It takes two steps. Use paper and a pencil.']]),
   g('animals', 'knowledge', 0, ['ئاژەڵەکان', 'الحيوانات', 'Animals'], [['پرسیارەکە بخوێنەرەوە و وەڵام هەڵبژێرە.', 'اقرأ السؤال واختر الجواب.', 'Read the question and pick an answer.']]),
   g('nature', 'knowledge', 0, ['سروشت', 'الطبيعة', 'Nature'], [['پرسیارەکە بخوێنەرەوە و وەڵام هەڵبژێرە.', 'اقرأ السؤال واختر الجواب.', 'Read the question and pick an answer.']]),
   g('geo', 'knowledge', 1, ['جوگرافیای کوردستان', 'جغرافيا كردستان', 'Geography of Kurdistan'], [['شار، چیا و ڕووبارەکانی کوردستان بناسە.', 'تعرّف على مدن كردستان وجبالها وأنهارها.', 'Get to know Kurdistan’s cities, mountains and rivers.']]),

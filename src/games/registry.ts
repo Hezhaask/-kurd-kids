@@ -5,6 +5,7 @@ type Mod = Record<string, ComponentType<GameProps>>
 const from = (load: () => Promise<unknown>, name = 'default') =>
   lazy(async () => ({ default: ((await load()) as Mod)[name] }))
 
+const older = () => import('./Older')
 const steps = () => import('./Steps')
 const quizzes = () => import('./quizzes')
 const words = () => import('./WordGames')
@@ -17,7 +18,11 @@ export const REGISTRY: Record<string, LazyExoticComponent<ComponentType<GameProp
   quran: from(() => import('./Quran')),
   wudu: from(steps, 'Wudu'),
   salah: from(steps, 'Salah'),
+  adhkar: from(() => import('./Adhkar')),
   seerah: from(() => import('./Seerah')),
+  story: from(older, 'Story'),
+  grammar: from(older, 'Grammar'),
+  wordmath: from(older, 'WordMath'),
 
   dama: from(() => import('./Dama')),
   joraben: from(() => import('./Joraben')),

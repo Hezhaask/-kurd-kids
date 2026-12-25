@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Check, Star } from 'lucide-react'
+import { FaithDay } from '../components/FaithDay'
 import { CATEGORIES, GAMES, catById, gameById } from '../data/games'
 import { UI, useT, type Tri } from '../lib/i18n'
 import { useProfile, totalStars, levelOf, levelStart } from '../lib/store'
@@ -27,7 +28,7 @@ const T = {
   squawk: ['من قاسپەم! دەستم لێ بدە', 'أنا قاسبة! المسني', 'I’m Qaspa! Tap me'],
 } satisfies Record<string, Tri>
 
-const FEATURED = [['reflex', 'coloring', 'numbers', 'counting'], ['joraben', 'puzzle', 'wordguess', 'challenge'], ['puzzle', 'sudoku', 'challenge', 'riddles']]
+const FEATURED = [['reflex', 'coloring', 'numbers', 'counting'], ['joraben', 'puzzle', 'wordguess', 'challenge'], ['story', 'wordmath', 'grammar', 'sudoku']]
 
 export function DailyList() {
   const { t, n } = useT()
@@ -89,6 +90,7 @@ export function Home() {
       </Section>
 
       <Section title={t(catById('faith').name)}>
+        <FaithDay /><div className="h-5" />
         <GameGrid games={GAMES.filter((g) => g.cat === 'faith')} />
       </Section>
 
@@ -138,5 +140,5 @@ export function Daily() {
   const { t } = useT()
   const p = useProfile()!
   const done = (p.days[dayKey()]?.daily.length ?? 0) >= 3
-  return <><PageTitle title={t(T.daily)} text={t(done ? T.dailyDone : T.dailyText)}><Qaspa size={92} wave={done} /></PageTitle><DailyList /></>
+  return <><PageTitle title={t(T.daily)} text={t(done ? T.dailyDone : T.dailyText)}><Qaspa size={92} wave={done} /></PageTitle><DailyList /><Section title={t(catById('faith').name)}><FaithDay /></Section></>
 }

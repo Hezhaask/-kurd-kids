@@ -43,7 +43,7 @@ export default function Quran({ finish }: GameProps) {
 }
 
 /** Plays ayahs one after another through a single element, which iPhones need to go on after the first tap. */
-function useReciter(s: Surah) {
+export function useReciter(s: Surah) {
   const el = useRef<HTMLAudioElement | null>(null)
   const [now, setNow] = useState(-1)
   const [failed, setFailed] = useState(false)
@@ -117,7 +117,7 @@ function Lesson({ s, onBack, onDone }: { s: Surah; onBack: () => void; onDone: (
 function Test({ s, onDone }: { s: Surah; onDone: (stars: number) => void }) {
   const { t } = useT()
   const [how, setHow] = useState<'tiles' | 'adult' | null>(null)
-  if (how === 'tiles') return <Tiles s={s} onDone={onDone} />
+  if (how === 'tiles') return <Tiles sets={exercises(s)} onDone={onDone} />
   if (how === 'adult') return <Adult s={s} onDone={onDone} />
   return (
     <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -127,10 +127,10 @@ function Test({ s, onDone }: { s: Surah; onDone: (stars: number) => void }) {
   )
 }
 
-function Tiles({ s, onDone }: { s: Surah; onDone: (stars: number) => void }) {
+export function Tiles({ sets, onDone }: { sets: string[][]; onDone: (stars: number) => void }) {
   const { t } = useT()
   const alive = useAlive()
-  const [all] = useState(() => exercises(s).map((tiles) => ({ tiles, mix: shuffle(tiles.map((_, k) => k)) })))
+  const [all] = useState(() => sets.map((tiles) => ({ tiles, mix: shuffle(tiles.map((_, k) => k)) })))
   const [i, setI] = useState(0)
   const [used, setUsed] = useState<number[]>([])
   const [miss, setMiss] = useState(0)

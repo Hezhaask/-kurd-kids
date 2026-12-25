@@ -8,6 +8,7 @@ import { CategoryPage, Daily, Games, Home } from './pages/Home'
 import { Prizes, Progress } from './pages/Rewards'
 import { Parents } from './pages/Parents'
 import { About } from './pages/About'
+import { Certificate } from './pages/Certificate'
 import { SoundTest } from './pages/SoundTest'
 import { Play } from './pages/Play'
 
@@ -26,7 +27,7 @@ export function App() {
   if (!profile) return <Welcome />
   if (page === 'play') return <Play id={arg} />
   const body = {
-    games: <Games />, cat: <CategoryPage id={arg} />, daily: <Daily />, prizes: <Prizes />, progress: <Progress />, parents: <Parents />, about: <About />, sound: <SoundTest />,
+    games: <Games />, cat: <CategoryPage id={arg} />, daily: <Daily />, prizes: <Prizes />, progress: <Progress />, parents: <Parents />, about: <About />, sound: <SoundTest />, certificate: <Certificate />,
   }[page] ?? <Home />
   return <Shell page={page}>{body}</Shell>
 }

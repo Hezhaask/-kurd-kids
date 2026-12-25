@@ -40,6 +40,7 @@ export function Prizes() {
     <>
       <PageTitle title={t(UI.prizes)}><img src={pic('trophy')} alt="" className="ms-auto h-20" /><span className="rounded-2xl bg-paper px-4 py-2 text-xl text-ink"><CoinCount v={p.coins} /></span></PageTitle>
       <p aria-live="polite" className={msg ? 'mb-4 rounded-2xl bg-amber-100 p-3 text-center font-kufi font-bold' : ''}>{msg}</p>
+      <a href="#/certificate" className="mb-6 flex items-center gap-4 rounded-3xl bg-amber-100 p-4 ring-2 ring-amber-500 ring-inset"><img src={pic('medal')} alt="" className="h-14" /><span className="flex-1"><b className="block font-kufi text-lg">{t(['بڕوانامەکەم', 'شهادتي', 'My certificate'])}</b><span className="text-soft">{t(['چاپی بکە و هەڵیبواسە!', 'اطبعها وعلّقها!', 'Print it and hang it up!'])}</span></span></a>
       <h2 className="mb-4 text-xl sm:text-2xl">{t(T.friends)}</h2>
       <div className="grid grid-cols-4 gap-3">{AVATARS.map((a) => { const own = p.owned.includes(a.id); return <button key={a.id} data-buy={a.id} aria-pressed={p.avatar === a.id} onClick={() => use(a, 'avatar')} className={`grid justify-items-center rounded-3xl p-2 ${p.avatar === a.id ? 'bg-sun' : 'bg-white ring-2 ring-line ring-inset'}`}><span className={own ? '' : 'opacity-45 grayscale'}><Avatar id={a.id} size={62} /></span><b className="mt-1 font-kufi text-sm">{t(a.name)}</b>{price(a)}</button> })}</div>
       <Section title={t(T.themes)}>

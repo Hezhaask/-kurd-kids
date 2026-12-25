@@ -29,6 +29,10 @@ export interface Profile {
   dailyDone: number
   /** Stars for each memorized surah, by surah number. Missing in profiles made before December 2026. */
   surahs?: Record<number, number>
+  /** Stars for each text of the prayer, by lesson id. */
+  adhkar?: Record<string, number>
+  /** Prayers a child has ticked: one bit for each of the five, by day. */
+  prayers?: Record<string, number>
 }
 /** How effects are played: Web Audio, sound files, or files drawn on the device. */
 export type SoundWay = 'web' | 'file' | 'drawn'
@@ -132,6 +136,17 @@ export function learnSurah(n: number, stars: number): boolean {
   const before = p.surahs?.[n]
   patchProfile(p.id, { surahs: { ...p.surahs, [n]: Math.max(before ?? 0, stars) } })
   return before === undefined
+}
+
+export function learnText(id: string, stars: number) {
+  const p = current()
+  patchProfile(p.id, { adhkar: { ...p.adhkar, [id]: Math.max(p.adhkar?.[id] ?? 0, stars) } })
+}
+/** Ticks or unticks one of today's prayers. No coins: prayer is not a game, and nobody should tick for a prize. */
+export function togglePrayer(i: number) {
+  const p = current()
+  const days = Object.entries({ ...p.prayers, [dayKey()]: (p.prayers?.[dayKey()] ?? 0) ^ (1 << i) }).sort().slice(-60)
+  patchProfile(p.id, { prayers: Object.fromEntries(days) })
 }
 
 /** Pays fixed, predictable rewards. Nothing here is random. */

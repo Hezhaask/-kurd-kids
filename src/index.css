@@ -89,31 +89,28 @@
   .verse::before { content: ''; position: absolute; inset: 9px; border: 1.5px solid #d9b65f; border-radius: 1.2rem; pointer-events: none; }
   .verse .arabic { color: #fff6dc; font-size: clamp(1.7rem, 5.5vw, 2.05rem); }
 
-  /* The village: every building is a link laid over the picture. --p is the upright picture, --l the wide one. */
-  .village { position: relative; aspect-ratio: 1080 / 1800; overflow: hidden; background: #8ec9ee; }
-  .village img { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .village a { position: absolute; left: var(--px); top: var(--py); width: var(--pw); height: var(--ph); border-radius: 1.25rem; }
-  .village a span { position: absolute; left: var(--ptx); top: var(--pty); transform: translate(-50%, -50%); white-space: nowrap; border-radius: .7rem; background: #fffaf0; color: #4a2d16; padding: .22rem .7rem; font-size: .86rem; line-height: 1.55; box-shadow: 0 0 0 2.5px #8a5a34, 0 5px 0 #5f3a1f; transition: transform .1s, background .1s; }
+  /* The village: a wide picture that slides sideways. Every building is a link laid over it; --wide is width by height. */
+  .village { --tall: clamp(24rem, 74dvh, 54rem); position: relative; overflow: hidden; background: #8ec9ee; }
+  .village-slide { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .village-slide::-webkit-scrollbar { display: none; }
+  .village-land { position: relative; width: max(100%, calc(var(--tall) * var(--wide))); aspect-ratio: var(--wide); }
+  .village-land.peek { animation: peek 1.5s .5s ease-in-out; }
+  .village img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+  .village a { position: absolute; border-radius: 1.25rem; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+  .village a span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; border-radius: .7rem; background: #fffaf0; color: #4a2d16; padding: .22rem .7rem; font-size: clamp(.86rem, calc(var(--tall) * .026), 1.25rem); line-height: 1.55; box-shadow: 0 0 0 2.5px #8a5a34, 0 5px 0 #5f3a1f; transition: transform .1s, background .1s; }
   .village a:active span { transform: translate(-50%, -35%); background: #ffe9a8; }
-  .village a.main span { background: #0f6b4f; color: #fff6dc; font-size: 1.02rem; box-shadow: 0 0 0 2.5px #d9b65f, 0 5px 0 #0a4634; }
+  .village a.main span { background: #0f6b4f; color: #fff6dc; font-size: clamp(1.02rem, calc(var(--tall) * .033), 1.6rem); box-shadow: 0 0 0 2.5px #d9b65f, 0 5px 0 #0a4634; }
   .village a:focus-visible { outline: none; } .village a:focus-visible span { outline: 4px solid #0369a1; outline-offset: 4px; }
   @media (hover: hover) { .village a:hover span { background: #ffe9a8; } .village a.main:hover span { background: #14865f; } }
-  @media (min-width: 40rem) {
-    .village { aspect-ratio: 1920 / 1210; border-radius: 2rem; }
-    .village a { left: var(--lx); top: var(--ly); width: var(--lw); height: var(--lh); }
-    .village a span { left: var(--ltx); top: var(--lty); font-size: clamp(.86rem, 1.75vw, 1.1rem); } .village a.main span { font-size: clamp(1rem, 2.1vw, 1.35rem); }
-  }
+  .village-go { position: absolute; top: 1rem; z-index: 9; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: #fffaf0; color: #4a2d16; box-shadow: 0 0 0 2.5px #8a5a34, 0 4px 0 #5f3a1f; }
+  .village-go:active { transform: translateY(3px); }
+  @media (min-width: 40rem) { .village { border-radius: 2rem; } }
   /* The painted picture has its own boards. Arabic and English cover them; in Kurdish the words stay hidden and a touch lights the board up. */
-  .village.painted { aspect-ratio: 1588 / 2560; }
-  .village.painted a span { display: grid; place-items: center; min-width: var(--psw); height: var(--psh); padding: 0 .45rem; font-size: clamp(.68rem, 3.4vw, .95rem); box-shadow: inset 0 0 0 3px #8a5a34; background: #f8ecd2; }
-  .village.painted a.main span { font-size: clamp(.95rem, 4.4vw, 1.25rem); background: #0f6b4f; box-shadow: inset 0 0 0 3px #d9b65f; }
+  .village.painted a span { display: grid; place-items: center; padding: 0 .45rem; box-shadow: inset 0 0 0 3px #8a5a34; background: #f8ecd2; }
+  .village.painted a.main span { background: #0f6b4f; box-shadow: inset 0 0 0 3px #d9b65f; }
   .village.painted a:active span { transform: translate(-50%, -50%) scale(1.05); }
   .village.boards a span { color: transparent !important; background: transparent !important; box-shadow: none !important; }
   .village.boards a:active span { background: #ffe58a66 !important; box-shadow: 0 0 0 4px #ffe58a !important; }
-  @media (min-width: 40rem) {
-    .village.painted { aspect-ratio: 4 / 3; }
-    .village.painted a span { min-width: var(--lsw); height: var(--lsh); font-size: clamp(.8rem, 1.9vw, 1.2rem); } .village.painted a.main span { font-size: clamp(1rem, 2.4vw, 1.6rem); }
-  }
   .page { @apply mx-auto w-full max-w-5xl px-4 pb-32 pt-4 md:pb-16; }
 }
 
@@ -123,6 +120,7 @@
 @keyframes blink { 0%, 95.5%, 99%, 100% { opacity: 0; } 96%, 98.5% { opacity: 1; } }
 @keyframes hello { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-20deg); } 65% { transform: rotate(10deg); } }
 @keyframes nod { 0%, 70%, 100% { transform: rotate(0); } 74%, 82% { transform: rotate(-16deg); } 78%, 86% { transform: rotate(6deg); } }
+@keyframes peek { 30% { transform: translateX(-38px); } 70% { transform: translateX(26px); } }
 @keyframes breathe { 50% { transform: scale(1.012, .985); } }
 @keyframes hop { 0%, 100% { transform: scale(1.05, .93); } 18% { transform: translateY(-4%) scale(.97, 1.05); } 45% { transform: translateY(-15%) rotate(-3deg); } 75% { transform: translateY(-3%) scale(.98, 1.03); } }
 @keyframes drift { to { transform: translateX(-60px); } }

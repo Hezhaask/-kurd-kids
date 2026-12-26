@@ -43,13 +43,22 @@ with sync_playwright() as pw:
         for r in PAGES: page.goto(f'{URL}#/{r}'); measure(r)
         # The village: every name board stays inside the picture, touches no other board, and opens its own section.
         page.goto(f'{URL}#/'); page.wait_for_selector('[data-place]')
-        bad = page.evaluate('''() => { const v = document.querySelector('.village').getBoundingClientRect(), bad = []
+        bad = page.evaluate('''() => { const v = document.querySelector('.village-land').getBoundingClientRect(), bad = []
           const b = [...document.querySelectorAll('[data-place]')].map((a) => [a.dataset.place, a.querySelector('span').getBoundingClientRect(), a])
           b.forEach(([id, r, a], i) => { if (r.left < v.left || r.right > v.right || r.top < v.top || r.bottom > v.bottom) bad.push(id + ' outside')
             b.slice(i + 1).forEach(([o, q]) => { if (r.left < q.right && q.left < r.right && r.top < q.bottom && q.top < r.bottom) bad.push(id + ' on ' + o) })
-            a.scrollIntoView({ block: 'center' }); const c = a.querySelector('span').getBoundingClientRect(); if (!a.contains(document.elementFromPoint(c.x + c.width / 2, c.y + c.height / 2))) bad.push(id + ' covered') })
+            a.scrollIntoView({ block: 'center', inline: 'center' }); const c = a.querySelector('span').getBoundingClientRect(); if (!a.contains(document.elementFromPoint(c.x + c.width / 2, c.y + c.height / 2))) bad.push(id + ' covered') })
           return b.length === 7 ? bad : ['count'] }''')
         check(not bad, f'village {w}x{h} {lang} {bad}')
+        # It slides to both ends, and the buttons at the ends go away.
+        room = page.evaluate("(() => { const b = document.querySelector('.village-slide'); return b.scrollWidth - b.clientWidth })()")
+        if w < h:
+            for way, end in (('right', room), ('left', 0)):
+                for _ in range(8):
+                    if not page.locator(f'[data-slide={way}]').count(): break
+                    page.evaluate(f"document.querySelector('[data-slide={way}]')?.click()"); page.wait_for_timeout(1000)
+                at = page.evaluate("document.querySelector('.village-slide').scrollLeft")
+                check(room > 100 and abs(at - end) < 8, f'village slides {way} {w}x{h} {at}/{room}')
         for g in GAMES:
             page.goto(f'{URL}#/play/{g}'); page.click('[data-start]'); page.wait_for_timeout(120)
             if g == 'dama': page.click('[data-go]')

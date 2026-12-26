@@ -1,5 +1,5 @@
 # Models the village in Blender (pip install bpy). kufi.ttf beside this file is Noto Kufi Arabic, weight 800, as a TTF.
-# python3 village.py p|l spring|night|winter|newroz out.png <percent of size> <samples>, then finish.py out.png village-p-spring.webp spring
+# python3 village.py p|l spring|night|winter|newroz out.png <percent of size> <samples>, then finish.py out.png village-spring.webp spring
 # python3 village.py x spring faith.png 100 24 faith   renders one building alone
 import warnings; warnings.simplefilter('ignore')
 import bpy, math, random, sys, json

@@ -6,23 +6,18 @@ import { play } from '../lib/sound'
 import { pic } from '../art/pic'
 
 type Box = [left: number, top: number, right: number, bottom: number]
-type Dot = [x: number, y: number]
-/**
- * One building, in percent of the picture. at and sign: the area to touch and the middle of its name board, for the
- * modelled scenes. painted and board: the same for the painted spring picture, which has Kurdish name boards in it.
- */
-interface Place { id: CatId; name: Tri; z: number; at: Box; sign: Dot; painted: Box; board: Box }
-const PLACES: Place[] = [
-  { id: 'faith', name: ['فێربوونی ئیسلامی', 'أتعلّم ديني', 'Learning Islam'], z: 3, at: [34, 3, 66, 63], sign: [50, 61.5], painted: [36.5, 12, 64.5, 53], board: [36, 46.1, 64.1, 53.2] },
-  { id: 'kurdish', name: ['کوردەواری', 'ألعاب كردية', 'Kurdish'], z: 4, at: [2, 53, 30, 93], sign: [16, 91.5], painted: [5, 64.5, 33, 96], board: [11.2, 89.4, 27, 96.1] },
-  { id: 'brain', name: ['ژیری', 'الذكاء', 'Thinking'], z: 2, at: [69, 14, 92, 51], sign: [78.5, 50.5], painted: [72, 21, 90, 48.5], board: [76.4, 41.8, 85.6, 48.5] },
-  { id: 'language', name: ['زمانی کوردی', 'اللغة الكردية', 'Language'], z: 5, at: [50, 63, 69, 92], sign: [59.5, 90.5], painted: [50, 54, 67.7, 78.3], board: [49.8, 71.6, 67.7, 78.4] },
-  { id: 'math', name: ['بیرکاری', 'الحساب', 'Math'], z: 5, at: [31, 63, 50, 92], sign: [40.5, 90.5], painted: [34, 54, 50, 78.3], board: [34.8, 71.6, 46.6, 78.3] },
-  { id: 'knowledge', name: ['زانیاری', 'المعلومات', 'Knowledge'], z: 2, at: [3, 14, 34, 55], sign: [12.5, 50.5], painted: [7, 21, 31, 48.6], board: [13.4, 41.7, 25, 48.6] },
-  { id: 'art', name: ['داهێنان', 'الإبداع', 'Creativity'], z: 4, at: [71, 54, 97, 93], sign: [83, 91.5], painted: [66.5, 64.5, 95, 96], board: [73.5, 89.3, 86.2, 96.1] },
+/** The size of every village picture. All four share one geometry, so one list of places serves them all. */
+const W = 2576, H = 1104
+/** One building, in pixels of the picture: the area to touch, and the Kurdish name board that is painted in the picture. */
+const PLACES: { id: CatId; name: Tri; z: number; at: Box; board: Box }[] = [
+  { id: 'faith', name: ['فێربوونی ئیسلامی', 'أتعلّم ديني', 'Learning Islam'], z: 3, at: [1098, 135, 1478, 587], board: [1082, 512, 1494, 587] },
+  { id: 'kurdish', name: ['کوردەواری', 'ألعاب كردية', 'Kurdish'], z: 4, at: [625, 715, 1035, 1060], board: [719, 987, 949, 1060] },
+  { id: 'brain', name: ['ژیری', 'الذكاء', 'Thinking'], z: 2, at: [1615, 240, 1870, 535], board: [1677, 462, 1811, 535] },
+  { id: 'language', name: ['زمانی کوردی', 'اللغة الكردية', 'Language'], z: 5, at: [1288, 600, 1546, 862], board: [1287, 791, 1546, 862] },
+  { id: 'math', name: ['بیرکاری', 'الحساب', 'Math'], z: 5, at: [1055, 600, 1288, 862], board: [1064, 791, 1237, 862] },
+  { id: 'knowledge', name: ['زانیاری', 'المعلومات', 'Knowledge'], z: 2, at: [655, 238, 1000, 537], board: [752, 462, 917, 537] },
+  { id: 'art', name: ['داهێنان', 'الإبداع', 'Creativity'], z: 4, at: [1535, 715, 1945, 1060], board: [1635, 987, 1818, 1060] },
 ]
-/** Width divided by height of each picture. The village is as tall as the screen allows and as wide as this makes it. */
-const WIDE = { painted: 2304 / 1728, modelled: 1920 / 1210 }
 
 /** Where the child last stood, 0 to 1, so that coming back from a section does not start over. Kept while the app is open. */
 let stood = 0.5
@@ -35,7 +30,6 @@ export function Village({ theme }: { theme: string }) {
   const drag = useRef<{ x: number; from: number; moved: boolean } | null>(null)
   const [edge, setEdge] = useState({ left: false, right: false })
   const [peek, setPeek] = useState(false)
-  const own = theme !== 'spring' && !!pic(`village-${theme}`)
 
   const look = useCallback(() => {
     const b = box.current; if (!b) return
@@ -51,7 +45,7 @@ export function Village({ theme }: { theme: string }) {
     // The first time it comes into view it leans to one side and back, to show that it slides.
     const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting && !shown && b.scrollWidth > b.clientWidth + 4) { shown = true; setPeek(true) } }, { threshold: 0.5 }); seen.observe(b)
     return () => { size.disconnect(); seen.disconnect() }
-  }, [look, own])
+  }, [look])
 
   const step = (way: 1 | -1) => { play('tap'); const b = box.current!; b.scrollBy({ left: way * b.clientWidth * 0.7, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }
   // Fingers slide it by themselves. A mouse needs help.
@@ -59,17 +53,15 @@ export function Village({ theme }: { theme: string }) {
   const move = (e: PointerEvent) => { const d = drag.current; if (!d || !e.buttons) return; if (Math.abs(e.clientX - d.x) > 6) d.moved = true; if (d.moved) box.current!.scrollLeft = d.from - (e.clientX - d.x) }
 
   return (
-    <nav className={`village -mx-4 sm:mx-0 ${own ? '' : `painted ${lang === 'ckb' ? 'boards' : ''}`}`} dir="ltr" aria-label={t(['گوندی یارییەکان', 'قرية الألعاب', 'The village of games'])} style={{ '--wide': own ? WIDE.modelled : WIDE.painted } as CSSProperties}>
+    <nav className={`village -mx-4 sm:mx-0 ${lang === 'ckb' ? 'boards' : ''}`} dir="ltr" aria-label={t(['گوندی یارییەکان', 'قرية الألعاب', 'The village of games'])} style={{ '--wide': W / H } as CSSProperties}>
       <div ref={box} className="village-slide" onScroll={look} onPointerDown={down} onPointerMove={move} onClickCapture={(e) => { if (drag.current?.moved) { e.preventDefault(); e.stopPropagation() } drag.current = null }}>
         <div className={`village-land ${peek ? 'peek' : ''}`}>
-          <img src={pic(`village-${own ? theme : 'spring'}`)} alt="" draggable={false} />
+          <img src={pic(`village-${theme}`) ?? pic('village-spring')} alt="" draggable={false} />
           {PLACES.map((x) => {
-            const [a, b, c, d] = own ? x.at : x.painted
-            const [sx, sy] = own ? x.sign : [(x.board[0] + x.board[2]) / 2, (x.board[1] + x.board[3]) / 2]
-            const sign: CSSProperties = { left: `${((sx - a) / (c - a)) * 100}%`, top: `${((sy - b) / (d - b)) * 100}%` }
-            if (!own) { sign.minWidth = `${((x.board[2] - x.board[0]) / (c - a)) * 100}%`; sign.height = `${((x.board[3] - x.board[1]) / (d - b)) * 100}%` }
+            const [a, b, c, d] = x.at, [l, u, r, v] = x.board, w = (c - a) / 100, h = (d - b) / 100
+            const sign: CSSProperties = { left: `${((l + r) / 2 - a) / w}%`, top: `${((u + v) / 2 - b) / h}%`, minWidth: `${(r - l) / w}%`, height: `${(v - u) / h}%` }
             return (
-              <a key={x.id} href={`#/cat/${x.id}`} data-place={x.id} draggable={false} className={x.id === 'faith' ? 'main' : ''} aria-label={t(catById(x.id).name)} onClick={() => play('tap')} style={{ left: `${a}%`, top: `${b}%`, width: `${c - a}%`, height: `${d - b}%`, zIndex: x.z }}>
+              <a key={x.id} href={`#/cat/${x.id}`} data-place={x.id} draggable={false} className={x.id === 'faith' ? 'main' : ''} aria-label={t(catById(x.id).name)} onClick={() => play('tap')} style={{ left: `${(a / W) * 100}%`, top: `${(b / H) * 100}%`, width: `${((c - a) / W) * 100}%`, height: `${((d - b) / H) * 100}%`, zIndex: x.z }}>
                 <span dir="auto" className="font-kufi font-extrabold" style={sign}>{t(x.name)}</span>
               </a>
             )

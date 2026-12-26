@@ -52,13 +52,12 @@ with sync_playwright() as pw:
         check(not bad, f'village {w}x{h} {lang} {bad}')
         # It slides to both ends, and the buttons at the ends go away.
         room = page.evaluate("(() => { const b = document.querySelector('.village-slide'); return b.scrollWidth - b.clientWidth })()")
-        if w < h:
-            for way, end in (('right', room), ('left', 0)):
-                for _ in range(8):
-                    if not page.locator(f'[data-slide={way}]').count(): break
-                    page.evaluate(f"document.querySelector('[data-slide={way}]')?.click()"); page.wait_for_timeout(1000)
-                at = page.evaluate("document.querySelector('.village-slide').scrollLeft")
-                check(room > 100 and abs(at - end) < 8, f'village slides {way} {w}x{h} {at}/{room}')
+        for way, end in (('right', room), ('left', 0)):
+            for _ in range(8):
+                if not page.locator(f'[data-slide={way}]').count(): break
+                page.evaluate(f"document.querySelector('[data-slide={way}]')?.click()"); page.wait_for_timeout(1000)
+            at = page.evaluate("document.querySelector('.village-slide').scrollLeft")
+            check(room > 50 and abs(at - end) < 8, f'village slides {way} {w}x{h} {at}/{room}')
         for g in GAMES:
             page.goto(f'{URL}#/play/{g}'); page.click('[data-start]'); page.wait_for_timeout(120)
             if g == 'dama': page.click('[data-go]')

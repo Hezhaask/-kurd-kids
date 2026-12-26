@@ -97,20 +97,17 @@
   .village-land.peek { animation: peek 1.5s .5s ease-in-out; }
   .village img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
   .village a { position: absolute; border-radius: 1.25rem; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
-  .village a span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; border-radius: .7rem; background: #fffaf0; color: #4a2d16; padding: .22rem .7rem; font-size: clamp(.86rem, calc(var(--tall) * .026), 1.25rem); line-height: 1.55; box-shadow: 0 0 0 2.5px #8a5a34, 0 5px 0 #5f3a1f; transition: transform .1s, background .1s; }
-  .village a:active span { transform: translate(-50%, -35%); background: #ffe9a8; }
-  .village a.main span { background: #0f6b4f; color: #fff6dc; font-size: clamp(1.02rem, calc(var(--tall) * .033), 1.6rem); box-shadow: 0 0 0 2.5px #d9b65f, 0 5px 0 #0a4634; }
+  /* The boards are painted in Kurdish. Arabic and English cover them; in Kurdish the words stay hidden and a touch lights the board up. */
+  .village a span { position: absolute; display: grid; place-items: center; transform: translate(-50%, -50%); white-space: nowrap; padding: 0 .45rem; border-radius: .7rem; background: #f8ecd2; color: #4a2d16; font-size: clamp(.86rem, calc(var(--tall) * .026), 1.25rem); box-shadow: inset 0 0 0 3px #8a5a34; transition: transform .1s, background .1s; }
+  .village a.main span { background: #0f6b4f; color: #fff6dc; font-size: clamp(1.02rem, calc(var(--tall) * .033), 1.6rem); box-shadow: inset 0 0 0 3px #d9b65f; }
+  .village a:active span { transform: translate(-50%, -50%) scale(1.05); }
+  .village.boards a span { color: transparent; background: transparent; box-shadow: none; }
+  .village.boards a:active span { background: #ffe58a66; box-shadow: 0 0 0 4px #ffe58a; }
   .village a:focus-visible { outline: none; } .village a:focus-visible span { outline: 4px solid #0369a1; outline-offset: 4px; }
-  @media (hover: hover) { .village a:hover span { background: #ffe9a8; } .village a.main:hover span { background: #14865f; } }
   .village-go { position: absolute; top: 1rem; z-index: 9; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: #fffaf0; color: #4a2d16; box-shadow: 0 0 0 2.5px #8a5a34, 0 4px 0 #5f3a1f; }
   .village-go:active { transform: translateY(3px); }
   @media (min-width: 40rem) { .village { border-radius: 2rem; } }
-  /* The painted picture has its own boards. Arabic and English cover them; in Kurdish the words stay hidden and a touch lights the board up. */
-  .village.painted a span { display: grid; place-items: center; padding: 0 .45rem; box-shadow: inset 0 0 0 3px #8a5a34; background: #f8ecd2; }
-  .village.painted a.main span { background: #0f6b4f; box-shadow: inset 0 0 0 3px #d9b65f; }
-  .village.painted a:active span { transform: translate(-50%, -50%) scale(1.05); }
-  .village.boards a span { color: transparent !important; background: transparent !important; box-shadow: none !important; }
-  .village.boards a:active span { background: #ffe58a66 !important; box-shadow: 0 0 0 4px #ffe58a !important; }
+
   .page { @apply mx-auto w-full max-w-5xl px-4 pb-32 pt-4 md:pb-16; }
 }
 

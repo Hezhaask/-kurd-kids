@@ -41,6 +41,15 @@ with sync_playwright() as pw:
             page.wait_for_timeout(80)
             if page.evaluate('document.documentElement.scrollWidth > innerWidth + 1'): wide.append(r)
         for r in PAGES: page.goto(f'{URL}#/{r}'); measure(r)
+        # The village: every name board stays inside the picture, touches no other board, and opens its own section.
+        page.goto(f'{URL}#/'); page.wait_for_selector('[data-place]')
+        bad = page.evaluate('''() => { const v = document.querySelector('.village').getBoundingClientRect(), bad = []
+          const b = [...document.querySelectorAll('[data-place]')].map((a) => [a.dataset.place, a.querySelector('span').getBoundingClientRect(), a])
+          b.forEach(([id, r, a], i) => { if (r.left < v.left || r.right > v.right || r.top < v.top || r.bottom + 5 > v.bottom) bad.push(id + ' outside')
+            b.slice(i + 1).forEach(([o, q]) => { if (r.left < q.right && q.left < r.right && r.top < q.bottom && q.top < r.bottom) bad.push(id + ' on ' + o) })
+            a.scrollIntoView({ block: 'center' }); const c = a.querySelector('span').getBoundingClientRect(); if (!a.contains(document.elementFromPoint(c.x + c.width / 2, c.y + c.height / 2))) bad.push(id + ' covered') })
+          return b.length === 7 ? bad : ['count'] }''')
+        check(not bad, f'village {w}x{h} {lang} {bad}')
         for g in GAMES:
             page.goto(f'{URL}#/play/{g}'); page.click('[data-start]'); page.wait_for_timeout(120)
             if g == 'dama': page.click('[data-go]')

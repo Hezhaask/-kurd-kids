@@ -125,7 +125,7 @@ function Player({ game }: { game: Game }) {
       {stage === 'end' && reward && (
         <>
           <Modal label={t(TXT.great)}>
-            <Qaspa size={120} wave className="mx-auto -mt-2" />
+            <Qaspa size={128} wave cheer={reward.stars > 1} className="mx-auto mt-4" />
             <h2 className="text-3xl">{t(reward.stars === 3 ? TXT.great : reward.stars === 2 ? TXT.good : TXT.try)}</h2>
             <div className="my-2 flex justify-center gap-1" data-result={reward.stars}>
               {[1, 2, 3].map((i) => <span key={i} style={{ animation: `stamp .4s ${0.25 * i}s backwards` }}><svg width="62" height="62" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8l13 27 30 4-22 21 6 30-27-15-27 15 6-30L7 39l30-4Z" fill={i <= reward.stars ? '#facc15' : '#ece7d5'} stroke={i <= reward.stars ? '#b98a06' : '#d8d0b4'} strokeWidth="5" strokeLinejoin="round" /></svg></span>)}

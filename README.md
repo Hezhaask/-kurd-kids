@@ -91,7 +91,7 @@ src/
   components/  navigation and shared interface parts
   lib/         storage, rewards, sound, languages, routing
 tests/         unit tests and browser tests
-scripts/       icon and screenshot makers
+scripts/       icon, sound and screenshot makers; village/ models the home page's village in Blender
 ```
 
 To add a game: add an entry in `src/data/games.ts`, a picture named `src/art/img/game-<id>.webp`, and a component in `src/games/registry.ts`. The tests fail if one of the three is missing.
@@ -100,7 +100,7 @@ Built with React, TypeScript, Tailwind CSS and Lucide. Fonts: Noto Kufi Arabic, 
 
 ## Pictures
 
-The pictures in `src/art/img/` were made with Google Gemini for this app and prepared as WebP files. Boards, pieces, the sock game's socks, the coloring pages and a few objects are drawn in code.
+The village on the home page (`village-*`, `place-*`) is our own Blender scene. The other pictures in `src/art/img/` were made with Google Gemini for this app and prepared as WebP files. Boards, pieces, the sock game's socks, the coloring pages and a few objects are drawn in code.
 
 ## Islamic section
 

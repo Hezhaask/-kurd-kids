@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Check, Star } from 'lucide-react'
+import { Village } from '../components/Village'
 import { FaithDay } from '../components/FaithDay'
 import { CATEGORIES, GAMES, catById, gameById } from '../data/games'
 import { UI, useT, type Tri } from '../lib/i18n'
@@ -9,6 +10,7 @@ import { dayKey } from '../lib/util'
 import { play } from '../lib/sound'
 import { GameArt } from '../art/gameArt'
 import { Qaspa } from '../art/animals'
+import { pic } from '../art/pic'
 import { Band, Scene } from '../art/scene'
 import { GameGrid, PageTitle, Section } from '../components/ui'
 
@@ -20,6 +22,8 @@ const T = {
   go: ['بەردەوام بە', 'تابع اللعب', 'Keep playing'],
   popular: ['یارییە کوردەوارییەکان', 'ألعاب كردية', 'Kurdish games'],
   featured: ['بۆ تۆ هەڵمانبژاردووە', 'اخترناها لك', 'Picked for you'],
+  village: ['گوندی یارییەکان', 'قرية الألعاب', 'The village of games'],
+  faithGames: ['قورئان، نوێژ و سیرە', 'القرآن والصلاة والسيرة', 'Quran, prayer and seerah'],
   all: ['هەمووی', 'الكل', 'See all'],
   daily: ['ئاڵنگاریی ئەمڕۆ', 'تحدي اليوم', 'Today’s challenge'],
   dailyText: ['ئەم سێ یارییە تەواو بکە و ٣٠ سکە ببەرەوە.', 'أكمل هذه الألعاب الثلاث واربح ٣٠ قطعة.', 'Finish these three games and earn 30 coins.'],
@@ -66,14 +70,14 @@ export function Home() {
   return (
     <>
       <div className="relative -mx-4 -mt-4 overflow-hidden md:mx-0 md:mt-0 md:rounded-[2rem]">
-        <Scene theme={p.theme} className="block h-[330px] w-full" />
-        <div className="absolute inset-x-0 top-0 p-4 text-center">
-          <div className="mx-auto inline-block rounded-3xl bg-paper px-6 py-2.5">
+        <Scene theme={p.theme} className="block h-[230px] w-full sm:h-[290px]" />
+        <div className="absolute inset-x-0 top-0 p-3 text-center sm:p-4">
+          <div className="mx-auto inline-block rounded-3xl bg-paper px-6 py-1.5 sm:py-2.5">
             <h1 className="text-xl sm:text-2xl">{t(hello)}{lang === 'en' ? ', ' : '، '}{t(NICKS[p.nick])}!</h1>
             <p className="font-kufi font-semibold text-soft">{t(T.ask)}</p>
           </div>
         </div>
-        <button className="absolute bottom-1 left-1/2 -translate-x-1/2 rounded-full" aria-label={t(T.squawk)} onClick={() => { setWave(wave + 1); play('mascot') }}><Qaspa key={wave} size={190} wave /></button>
+        <button className="absolute bottom-1 left-1/2 -translate-x-1/2 rounded-full" aria-label={t(T.squawk)} onClick={() => { setWave(wave + 1); play('mascot') }}><Qaspa key={wave} size={130} wave /></button>
       </div>
       <Band className="-mx-4 block w-[calc(100%+2rem)] md:hidden" />
 
@@ -84,9 +88,12 @@ export function Home() {
       </a>
 
       <Section title={t(catById('faith').name)}>
-        <FaithDay /><div className="h-5" />
-        <GameGrid games={GAMES.filter((g) => g.cat === 'faith')} />
+        <FaithDay />
       </Section>
+
+      <Section title={t(T.village)}><Village theme={p.theme} /></Section>
+
+      <Section title={t(T.faithGames)}><GameGrid games={GAMES.filter((g) => g.cat === 'faith')} /></Section>
 
       {recent.length > 0 && <Section title={t(T.go)}><GameGrid games={recent.slice(0, 4)} /></Section>}
 
@@ -99,13 +106,13 @@ export function Home() {
       </Section>
 
       <Section title={t(T.featured)}><GameGrid games={FEATURED[p.age].map((x) => gameById(x)!)} /></Section>
-      <Section title={t(UI.games)}><Categories /></Section>
       <footer className="mt-12 flex flex-wrap justify-center gap-x-6 gap-y-2 font-kufi font-semibold text-soft"><a className="underline underline-offset-4" href="#/about">{t(UI.about)}</a><a className="underline underline-offset-4" href="#/parents">{t(UI.parents)}</a></footer>
     </>
   )
 }
 
 const LEAD = { faith: 'quran', kurdish: 'dama', brain: 'puzzle', language: 'letters', math: 'counting', knowledge: 'geo', art: 'coloring' }
+const HOUSE: Record<string, string> = { math: 'school', language: 'school' }
 const Categories = () => {
   const { t } = useT()
   return (
@@ -130,7 +137,7 @@ export function CategoryPage({ id }: { id: string }) {
   return (
     <>
       <header className="teeth-b mb-6 rounded-3xl px-5 pb-8 pt-4" style={{ background: c.color, color: c.ink }}>
-        <div className="flex items-center justify-between"><div><h1 className="text-2xl sm:text-3xl">{t(c.name)}</h1><p>{t(c.line)}</p></div><GameArt id={LEAD[c.id]} className="w-20 shrink-0 min-[360px]:w-28" /></div>
+        <div className="flex items-center justify-between"><div><h1 className="text-2xl sm:text-3xl">{t(c.name)}</h1><p>{t(c.line)}</p></div><img src={pic(`place-${HOUSE[c.id] ?? c.id}`)} alt="" className="-my-2 w-20 shrink-0 object-contain min-[360px]:w-36 sm:w-44" /></div>
       </header>
       <GameGrid games={GAMES.filter((g) => g.cat === c.id)} />
     </>
@@ -140,5 +147,5 @@ export function Daily() {
   const { t } = useT()
   const p = useProfile()!
   const done = (p.days[dayKey()]?.daily.length ?? 0) >= 3
-  return <><PageTitle title={t(T.daily)} text={t(done ? T.dailyDone : T.dailyText)}><Qaspa size={92} wave={done} /></PageTitle><FaithDay /><Section title={t(UI.games)}><DailyList /></Section></>
+  return <><PageTitle title={t(T.daily)} text={t(done ? T.dailyDone : T.dailyText)}><Qaspa size={92} wave cheer={done} /></PageTitle><FaithDay /><Section title={t(UI.games)}><DailyList /></Section></>
 }

@@ -83,15 +83,15 @@ export function Home() {
         <span className="inline-flex items-center gap-1 font-kufi font-bold"><Star size={20} className="fill-sun text-amber-600" />{n(totalStars(p))}</span>
       </a>
 
+      <Section title={t(catById('faith').name)}>
+        <FaithDay /><div className="h-5" />
+        <GameGrid games={GAMES.filter((g) => g.cat === 'faith')} />
+      </Section>
+
       {recent.length > 0 && <Section title={t(T.go)}><GameGrid games={recent.slice(0, 4)} /></Section>}
 
       <Section title={t(T.popular)} more={<a className="font-kufi font-bold text-[#0369a1] underline underline-offset-4" href="#/cat/kurdish">{t(T.all)}</a>}>
         <GameGrid games={['dama', 'joraben', 'marbles', 'kmemory'].map((x) => gameById(x)!)} />
-      </Section>
-
-      <Section title={t(catById('faith').name)}>
-        <FaithDay /><div className="h-5" />
-        <GameGrid games={GAMES.filter((g) => g.cat === 'faith')} />
       </Section>
 
       <Section title={t(T.daily)}>
@@ -111,9 +111,9 @@ const Categories = () => {
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       {CATEGORIES.map((c) => (
-        <a key={c.id} href={`#/cat/${c.id}`} onClick={() => play('tap')} style={{ background: c.color, color: c.ink }} className={`flex items-center gap-3 overflow-hidden rounded-3xl p-4 active:scale-[.98] ${c.id === 'kurdish' ? 'sm:col-span-2' : ''}`}>
-          <GameArt id={LEAD[c.id]} className={`shrink-0 ${c.id === 'kurdish' ? 'w-28 sm:w-44' : 'w-28'}`} />
-          <span><b className={`block font-kufi font-extrabold leading-relaxed ${c.id === 'kurdish' ? 'text-xl sm:text-2xl' : 'text-lg'}`}>{t(c.name)}</b><span>{t(c.line)}</span></span>
+        <a key={c.id} href={`#/cat/${c.id}`} onClick={() => play('tap')} style={{ background: c.color, color: c.ink }} className={`flex items-center gap-3 overflow-hidden rounded-3xl p-4 active:scale-[.98] ${c.id === 'faith' ? 'sm:col-span-2' : ''}`}>
+          <GameArt id={LEAD[c.id]} className={`shrink-0 ${c.id === 'faith' ? 'w-28 sm:w-44' : 'w-28'}`} />
+          <span><b className={`block font-kufi font-extrabold leading-relaxed ${c.id === 'faith' ? 'text-xl sm:text-2xl' : 'text-lg'}`}>{t(c.name)}</b><span>{t(c.line)}</span></span>
         </a>
       ))}
     </div>
@@ -140,5 +140,5 @@ export function Daily() {
   const { t } = useT()
   const p = useProfile()!
   const done = (p.days[dayKey()]?.daily.length ?? 0) >= 3
-  return <><PageTitle title={t(T.daily)} text={t(done ? T.dailyDone : T.dailyText)}><Qaspa size={92} wave={done} /></PageTitle><DailyList /><Section title={t(catById('faith').name)}><FaithDay /></Section></>
+  return <><PageTitle title={t(T.daily)} text={t(done ? T.dailyDone : T.dailyText)}><Qaspa size={92} wave={done} /></PageTitle><FaithDay /><Section title={t(UI.games)}><DailyList /></Section></>
 }

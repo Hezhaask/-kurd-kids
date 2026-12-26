@@ -4,8 +4,8 @@ import type { Age } from '../lib/util'
 export type CatId = 'kurdish' | 'brain' | 'language' | 'math' | 'knowledge' | 'art' | 'faith'
 export interface Category { id: CatId; name: Tri; line: Tri; color: string; ink: string }
 export const CATEGORIES: Category[] = [
-  { id: 'kurdish', name: ['یارییە کوردەوارییەکان', 'ألعاب كردية', 'Kurdish games'], line: ['دامە، گۆرەوی و هەڵماتێن', 'الدامة والجوارب والكرات الزجاجية', 'Dama, socks and marbles'], color: '#FB923C', ink: '#7C2D12' },
   { id: 'faith', name: ['فێربوونی ئیسلامی', 'أتعلّم ديني', 'Learning Islam'], line: ['قورئان، دەستنوێژ، نوێژ و سیرە', 'القرآن والوضوء والصلاة والسيرة', 'Quran, wudu, prayer and the Prophet’s life'], color: '#5EEAD4', ink: '#134E4A' },
+  { id: 'kurdish', name: ['یارییە کوردەوارییەکان', 'ألعاب كردية', 'Kurdish games'], line: ['دامە، گۆرەوی و هەڵماتێن', 'الدامة والجوارب والكرات الزجاجية', 'Dama, socks and marbles'], color: '#FB923C', ink: '#7C2D12' },
   { id: 'brain', name: ['یارییەکانی ژیری', 'ألعاب الذكاء', 'Thinking games'], line: ['مێشکت بخەرە کار', 'شغّل عقلك', 'Put your mind to work'], color: '#38BDF8', ink: '#0C4A6E' },
   { id: 'language', name: ['یاریی زمانی کوردی', 'ألعاب اللغة الكردية', 'Kurdish language'], line: ['پیت، وشە و مەتەڵ', 'حروف وكلمات وألغاز', 'Letters, words and riddles'], color: '#4ADE80', ink: '#14532D' },
   { id: 'math', name: ['یاریی بیرکاری', 'ألعاب الحساب', 'Math games'], line: ['ژمارەکان هاوڕێی تۆن', 'الأرقام أصدقاؤك', 'Numbers are your friends'], color: '#FACC15', ink: '#713F12' },

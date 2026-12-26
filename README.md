@@ -100,7 +100,7 @@ Built with React, TypeScript, Tailwind CSS and Lucide. Fonts: Noto Kufi Arabic, 
 
 ## Pictures
 
-The village on the home page (`village-*`, `place-*`) is our own Blender scene. The other pictures in `src/art/img/` were made with Google Gemini for this app and prepared as WebP files. Boards, pieces, the sock game's socks, the coloring pages and a few objects are drawn in code.
+The village on the home page (`village-*`, `place-*`) is our own: Google Gemini painted the spring picture, the other scenes are a Blender model. The other pictures in `src/art/img/` were made with Google Gemini for this app and prepared as WebP files. Boards, pieces, the sock game's socks, the coloring pages and a few objects are drawn in code.
 
 ## Islamic section
 

@@ -137,7 +137,7 @@ export function CategoryPage({ id }: { id: string }) {
   return (
     <>
       <header className="teeth-b mb-6 rounded-3xl px-5 pb-8 pt-4" style={{ background: c.color, color: c.ink }}>
-        <div className="flex items-center justify-between"><div><h1 className="text-2xl sm:text-3xl">{t(c.name)}</h1><p>{t(c.line)}</p></div><img src={pic(`place-${HOUSE[c.id] ?? c.id}`)} alt="" className="-my-2 w-20 shrink-0 object-contain min-[360px]:w-36 sm:w-44" /></div>
+        <div className="flex items-center justify-between gap-3"><div><h1 className="text-2xl sm:text-3xl">{t(c.name)}</h1><p>{t(c.line)}</p></div><img src={pic(`place-${HOUSE[c.id] ?? c.id}`)} alt="" className="w-20 shrink-0 rounded-2xl border-4 border-white min-[360px]:w-32 sm:w-44" /></div>
       </header>
       <GameGrid games={GAMES.filter((g) => g.cat === c.id)} />
     </>

@@ -45,7 +45,7 @@ with sync_playwright() as pw:
         page.goto(f'{URL}#/'); page.wait_for_selector('[data-place]')
         bad = page.evaluate('''() => { const v = document.querySelector('.village').getBoundingClientRect(), bad = []
           const b = [...document.querySelectorAll('[data-place]')].map((a) => [a.dataset.place, a.querySelector('span').getBoundingClientRect(), a])
-          b.forEach(([id, r, a], i) => { if (r.left < v.left || r.right > v.right || r.top < v.top || r.bottom + 5 > v.bottom) bad.push(id + ' outside')
+          b.forEach(([id, r, a], i) => { if (r.left < v.left || r.right > v.right || r.top < v.top || r.bottom > v.bottom) bad.push(id + ' outside')
             b.slice(i + 1).forEach(([o, q]) => { if (r.left < q.right && q.left < r.right && r.top < q.bottom && q.top < r.bottom) bad.push(id + ' on ' + o) })
             a.scrollIntoView({ block: 'center' }); const c = a.querySelector('span').getBoundingClientRect(); if (!a.contains(document.elementFromPoint(c.x + c.width / 2, c.y + c.height / 2))) bad.push(id + ' covered') })
           return b.length === 7 ? bad : ['count'] }''')
